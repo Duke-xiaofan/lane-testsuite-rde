@@ -1,0 +1,84 @@
+Access Key:
+  code: "access_key"
+  name: "Access Key"
+  name_cn: "访问密钥"
+  from: ["api"]
+  assets:
+    - cloud_platform: "aws"
+      subscription_external_id: "555705842543"
+      external_id: "AKIAYCYVGHNX5NLLGYLC##arn:aws-cn:iam::555705842543:user/rq.shen"
+      description: "测试人员常用ak"
+    - cloud_platform: "tencentcloud"
+      subscription_external_id: "100020174348"
+      external_id: "AKIDhLwWt1ua2FDwcQDpDTpDc0QuOuSxX8mI##qcs::cam::uin/100020174348:uin/100052789823"
+      description: "测试用户:key-test-minimize 对应ak,同时覆盖cwpp测试场景"
+    - cloud_platform: "aliyun"
+      subscription_external_id: "1386826053132869"
+      external_id: "LTAI5t75DpwBPiw3PBoVmMwH##acs:ram::1386826053132869:user/cwpp-test-demo-minimize"
+      description: "测试用户:cwpp-test-demo-minimize 对应ak,同时覆盖cwpp测试场景"
+  main_property:
+    - ever_used : true
+    - last_rotated_at: "2026-09-11T13:35:00+08:00"
+    - active : "Active"
+  main_relationships:
+    - user_account:
+        type : owns
+        reverse : true
+
+Access Role:
+  code: "access_role"
+  name: "Access Role"
+  name_cn: "访问角色"
+  from: ["api","kubernetes"]
+  assets:
+    - cloud_platform: "aliyun"
+      subscription_external_id: "100020174348"
+      external_id: "acs:odps:cn-shanghai:1386826053132869:projects/dspm_test_demo_no_schema##super_administrator"
+      description: "阿里云测试maxcomputer管理员角色,生命周期跟随maxcomputer"
+    - cloud_platform: "kubernetes"
+      subscription_external_id: "555705842543"
+      external_id: "k8s/clusterrole/a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67/edit"
+      description: "cn账号,测试eks:eks-test-demo-cn下的默认角色,生命周期随着eks"
+  main_property:
+    - native_type : "amazon_elastic_kubernetes_service"
+
+Bucket:
+  code: "bucket"
+  name: "Bucket"
+  name_cn: "存储桶"
+  from: ["api"]
+  assets:
+    - cloud_platform: "aws"
+      subscription_external_id: "555705842543"
+      external_id: "lane-test-demo-cn"
+      description: "常驻测试S3桶,内涵模拟敏感数据"
+    - cloud_platform: "tencentcloud"
+      subscription_external_id: "100020174348"
+      external_id: "dspm-test-demo-tc-1306503541"
+      description: "常驻测试cos桶,内涵模拟敏感数据"
+    - cloud_platform: "aliyun"
+      subscription_external_id: "1386826053132869"
+      external_id: "acs:oss:cn-huhehaote:1386826053132869:lane-dspm-test-oss-huhehaote"
+      description: "常驻测试OSS桶,内涵模拟敏感数据"
+  main_property:
+    - is_encrypted_at_rest : false
+    - is_logging_enabled: false
+    - versioning_enabled: false
+    - web_hosting_enabled: false
+
+Compute Instance Group:
+  code: "compute_instance_group"
+  name: "Compute Instance Group"
+  name_cn: "计算实例组"
+  from: ["api"]
+  assets:
+    - cloud_platform: "aws"
+      subscription_external_id: "555705842543"
+      external_id: "arn:aws-cn:autoscaling:cn-northwest-1:555705842543:autoScalingGroup:5e6a04ed-b749-45a8-9ddd-f2b1515a309f:autoScalingGroupName/lane-rde-cn1-nat-general"
+      description: "rde环境下的nat实例组,生命周期跟随rde环境"
+  main_property:
+    - replica_count : 1
+  main_relationships:
+    - virtual_machine:
+        type : contains
+        reverse : false

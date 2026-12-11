@@ -1,0 +1,7 @@
+httpx[http2]>=0.28.1
+pytest>=8.0
+pytest-check>=3.0
+allure-pytest>=2.13.5
+PyYAML>=6.0
+logbook>=1.7.0
+croniter>=2.0

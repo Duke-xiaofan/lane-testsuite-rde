@@ -1,0 +1,35 @@
+DINGTALK_WEBHOOK: "https://oapi.dingtalk.com/robot/send?access_token=037ec1dac07af6a58116069b792b1c6dec0083f8ddbb9c1b91dbfe8e8862e5a5"
+hai_sdk:
+  client_id: "sscistc7uk4ut4e80c6680ca84b42vztjoho1p9wr2se0rmzrk5r7"
+  client_secret: "ylD9iHYOmvcJbop3NvefPsm9xjtZa2CSMHtGJHO1P5HIBXsbv"
+  tenant_id: "bd329f10-64b2-450a-9880-64ffc6680ca8"
+  # client_id: "sscistc7uuoswtag7eb65c21ao0w5g9m1pquakxydadzwrxajemhi"
+  # client_secret: "oqgaLFxaxEFGRyL0hkmzITOg6zHv0mHuNVGY967lftOodv5Q4"
+  # tenant_id: "774365e8-d4aa-4582-80e4-7503eb65c21a"
+
+# 定时任务配置：按 cron 表达式周期性执行 testsuites.main
+scheduler:
+  enabled: false
+  cron: "0 2 * * *"
+  run_on_start: false
+
+# 双环境对比（rde / hai）配置：utils/asset_compare.py 使用
+environments:
+  rde:
+    client_id: "sscistc7uk4ut4e80c6680ca84b42vztjoho1p9wr2se0rmzrk5r7"
+    client_secret: "ylD9iHYOmvcJbop3NvefPsm9xjtZa2CSMHtGJHO1P5HIBXsbv"
+    tenant_id: "bd329f10-64b2-450a-9880-64ffc6680ca8"
+    auth_url: "https://auth.app.lane-rde.gwm.com.cn"
+    api_base: "https://api.cn1.app.lane-rde.gwm.com.cn/api"
+    refresh_token_cookie: "lane_rde_refresh_token"
+    access_token_cookie: "lane_rde_access_token"
+    tenant_cookie: "lane_tid"
+  hai:
+    client_id: "sscistc7uuoswtag7eb65c21ao0w5g9m1pquakxydadzwrxajemhi"
+    client_secret: "oqgaLFxaxEFGRyL0hkmzITOg6zHv0mHuNVGY967lftOodv5Q4"
+    tenant_id: "774365e8-d4aa-4582-80e4-7503eb65c21a"
+    auth_url: "https://auth.app.haisecurity.cn"
+    api_base: "https://api.cn1.app.haisecurity.cn/api"
+    refresh_token_cookie: "hai_prod_refresh_token"
+    access_token_cookie: "hai_prod_access_token"
+    tenant_cookie: "hai_tid"

@@ -1,0 +1,24 @@
+
+
+#其他账号的正确的密钥对，账号ARN  arn:aws:iam::049872234985:user/duketest
+Access key ID = AKIAQXHE55HUUO7K2YGZ
+Secret access key = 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
+
+
+#连接器内正确的密钥对。账号ARN   arn:aws:iam::011528271070:user/Demo-vm
+Access key ID = AKIAQFLZDOTPIZCC6HON
+Secret access key = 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
+
+
+
+#连接器内不正确的密钥对
+Access key ID = AKIAQFLZDOTPNBV37GU7
+Secret access key = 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
+
+
+#Saas API kye
+ github Outh = gho_4k9mP2nQ7rT5uV8wX0yZ1aB3cD6eF8gH9iJ
+
+ github per key = ghp_4k9mP2nQ7rT5uV8wX0yZ1aB3cD6eF8gH9iu
+
+github ser key = ghs_1234567890abcdefABCDEFghijklmnopqrst

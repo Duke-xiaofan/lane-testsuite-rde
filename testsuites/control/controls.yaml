@@ -1,0 +1,7168 @@
+control-354:
+ pod_map:
+   virtual_machine:
+     external_id: "tencentcloud##100020174348##ap-guangzhou##ins-79pgd8ao"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "129.204.3.225:32"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high"]
+   data_finding:
+     finding_id: "qcs::cvm:ap-guangzhou:uin/100020174348:instance/ins-79pgd8ao##PII-001"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability_finding:
+     external_id: "b52146f0-b0c5-5534-a48c-57098dd6b098##tencentcloud/virtual_machine##ins-79pgd8ao##CVE-2026-5545##package##curl##8.4.0-15.tl4"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+
+control-355:
+ pod_map:
+   virtual_machine:
+     external_id: "i-0a3c6cb600987c92f"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "lane-prod-gw1-alb-k8s-1815589666.cn-northwest-1.elb.amazonaws.com.cn:443"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["medium"]
+   data_finding:
+     finding_id: "arn:aws-cn:ec2:cn-northwest-1:555705842543:instance/i-0a3c6cb600987c92f##DigitalIdentity-027"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0a3c6cb600987c92f##CVE-2020-35490##/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/330/fs/opt/starrocks/fe/lib/shims-load-0.2.14.jar##com.aliyun.datalake:shims-load##0.2.14"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+
+control-159:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws:ec2:eu-central-1:011528271070:instance/i-0e745f64cfde6d4cd##Financial-009"
+     params:
+       data_type:
+         EQUALS: ["Financial"]
+       severity:
+         EQUALS: ["critical", "high"]
+   virtual_machine:
+     external_id: "i-0e745f64cfde6d4cd"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   volume:
+     external_id: "vol-0edd44d0b0284f1a4"
+     params:
+       encrypted:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: uses
+     with: volume
+     with_pod: 1
+     reverse: false
+
+control-163:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:ec2:cn-north-1:555705842543:instance/i-048840eed81518323##PII-001"
+     params:
+       data_type:
+         EQUALS: ["PII", "Digital Identity"]
+       severity:
+         EQUALS: ["critical", "high"]
+   virtual_machine:
+     external_id: "i-048840eed81518323"
+     params: {}
+   volume:
+     external_id: "vol-0f527cff97f648ec6"
+     params:
+       encrypted:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: uses
+     with: volume
+     with_pod: 1
+     reverse: false
+
+control-172:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:ec2:cn-north-1:555705842543:instance/i-048840eed81518323##PII-001"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+   virtual_machine:
+     external_id: "i-048840eed81518323"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "ec2-52-81-31-248.cn-north-1.compute.amazonaws.com.cn:80"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+
+control-1000:
+  pod_map:
+    application_endpoint:
+      external_id: "ec2-3-66-155-249.eu-central-1.compute.amazonaws.com:80"
+      params:
+        app_protocols:
+          DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+        exposure_level_name:
+          EQUALS: ["high"]
+    virtual_machine:
+      provider_id: "arn:aws:ec2:eu-central-1:011528271070:instance/i-0527913c46a742232"
+      params:
+        internet_exposure:
+          EQUALS: [true]
+    vulnerability_finding:
+      external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0527913c46a742232##CVE-2020-8184##/opt/gitlab/embedded/lib/ruby/gems/3.0.0/gems/mustermann-grape-1.0.1/Gemfile.lock##rack##1.6.12"
+      params:
+        client_side:
+          EQUALS: [false]
+        common_dependency:
+          EQUALS: [false]
+        initial_access_vulnerability:
+          EQUALS: [true]
+        severity:
+          EQUALS: ["critical", "high"]
+    service_account:
+      provider_id: "arn:aws:iam::011528271070:role/Data-Admin-Role"
+      params: {}
+    iam_binding:
+      external_id: "aws#1a7b4920c43ffc3f5fcd947a7588439d8875d24c35e74096ef95bd34f8515c9a#61b2ea94bbacb751c152acbbd9c1ea1e26002a816eecf8b3c4453245d5a90618#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+      params:
+        access_types:
+          EQUALS: ["data"]
+    bucket:
+      external_id: "test-flink-app"
+      params:
+        _and:
+          - has_data_finding:
+              EQUALS: [true]
+          - _or:
+              - public_access_types:
+                  LIST_DOES_NOT_CONTAIN_ANY: ["data"]
+              - public_access_types:
+                  IS_SET: false
+    data_finding:
+      finding_id: "arn:aws:s3:::test-flink-app##DigitalIdentity-001"
+      params:
+        severity:
+          EQUALS: ["critical", "high"]
+  relationships:
+    - source: application_endpoint
+      source_pod: 1
+      type: serves
+      with: virtual_machine
+      with_pod: 1
+      reverse: true
+    - source: virtual_machine
+      source_pod: 1
+      type: alerted_on
+      with: vulnerability_finding
+      with_pod: 1
+      reverse: true
+    - source: virtual_machine
+      source_pod: 1
+      type: acting_as
+      with: service_account
+      with_pod: 1
+      reverse: false
+    - source: service_account
+      source_pod: 1
+      type: entitles
+      with: iam_binding
+      with_pod: 1
+      reverse: true
+    - source: iam_binding
+      source_pod: 1
+      type: allows_access_to
+      with: bucket
+      with_pod: 1
+      reverse: false
+    - source: bucket
+      source_pod: 1
+      type: has_data_finding
+      with: data_finding
+      with_pod: 1
+      reverse: false
+
+control-1021:
+ pod_map:
+   virtual_machine:
+     external_id: "i-036eee0dcfdf7d693"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+       internet_exposure:
+         EQUALS: [true]
+   vulnerability_finding:
+     external_id: "a12d93aa-09fc-584c-9fcb-4074958a5704##aws/virtual_machine##i-036eee0dcfdf7d693##CVE-2026-52859##package##vim-minimal##2:9.1.1591-1.amzn2023.0.1"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2026-52859"
+     params: {}
+   service_account:
+     external_id: "AROAYCYVGHNXQW3NBSNTN"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "ec2-54-222-217-94.cn-north-1.compute.amazonaws.com.cn:31363"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high"]
+ relationships:
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: acting_as
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+
+control-560:
+ pod_map:
+   malware:
+     name: "Linux.Hacktool.Portscan"
+     params:
+       confidence:
+         EQUALS: ["medium", "high"]
+       malware_type:
+         EQUALS: ["Hacktool"]
+   malware_finding:
+     name: "Linux.Hacktool.Portscan"
+     params: {}
+   virtual_machine:
+     external_id: "tencentcloud##100020174348##ap-nanjing##ins-0ljjfebs"
+     params: {}
+ relationships:
+   - source: malware
+     source_pod: 1
+     type: instance_of
+     with: malware_finding
+     with_pod: 1
+     reverse: true
+   - source: malware_finding
+     source_pod: 1
+     type: infects
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+
+control-580:
+ pod_map:
+   service_account:
+     - external_id: "300348153310426326"
+       params:
+         has_admin_privileges:
+           EQUALS: [true]
+     - external_id: "300443588490308515"
+       params:
+         has_high_privileges:
+           EQUALS: [false]
+   iam_binding:
+     - params:
+         access_types:
+           EQUALS: ["impersonate"]
+       external_id: "aliyun#4df4bfe0967fa331b9c4566b06c34a1a66636a9530b1cf1b48ac1c13aca72cb6#6c03b3807067498f4b98e220e594ef0d2aa06e0696cdb709560bf9a6d1edab05#51a3fa8ec9acab7b53616bdbdd961a66f283a986d233b2fa0a7a81bee0e41d9d"
+     - external_id: "aliyun#c17baf2b34d503dc5ecbcc252db1f81d050ed3315c5e011b7fd72239a289d3a2#d5957f45697574a44381fd53b661350e9a769dd403e56c21cb75261c6b9bbe65#404d940a27041b6b0ba6a02c0626d0701673e7f983be69b8a282d504e6f8c866"
+       params:
+         access_types:
+           EQUALS: ["admin"]
+   virtual_machine:
+     params: {}
+     external_id: "i-uf62t779sw76yr9kfhr1" 
+   vulnerability_finding:
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+     external_id: "0787e8e3-2b9a-5e03-8427-10b1a3233a9f##aliyun/virtual_machine##i-uf62t779sw76yr9kfhr1##CVE-2026-111497##package##brotli##1.0.6-4.al8"
+   vulnerability:
+     name: "CVE-2026-111497"
+     params: {}
+   access_role_permission:
+     external_id: "aliyun##*"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+ relationships:
+   - source: service_account
+     source_pod: 1
+     type: allows_access_to
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: entitles
+     with: service_account
+     with_pod: 2
+     reverse: false
+   - source: service_account
+     source_pod: 2
+     type: acting_as
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 2
+     reverse: true
+   - source: iam_binding
+     source_pod: 2
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+
+
+control-670:
+ pod_map:
+   vulnerability:
+     params:
+       known_ransomware_campaign_use:
+         EQUALS: ["known"]
+     name: "CVE-2021-45046"
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0eab0ee869eb7227f##CVE-2021-45046##/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/314/fs/opt/starrocks/fe/lib/metastore-client-hive3-0.2.14.jar##com.aliyun.datalake:metastore-client-hive3##0.2.14"
+     params: {}
+   virtual_machine:
+     external_id: "i-0eab0ee869eb7227f"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "api.gw1.app.lane-prod.gwm.com.cn:443"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+
+
+control-750:
+ pod_map:
+   vulnerability:
+     name: "MAL-2025-47141"
+     params:
+       name:
+         CONTAINS: ["MAL-"]
+       severity:
+         EQUALS: ["critical"]
+   vulnerability_finding:
+     external_id: "94343e0e-d844-57d2-9bfb-24aa9c20060a##aliyun/virtual_machine##i-8vb77tw69du22l9br0eb##MAL-2025-47141##/home/gitlab-runner/builds/46TXE4SK/0/front-end/gdc-web-olap-siem/yarn.lock##@ctrl/tinycolor##3.5.0"
+     params:
+       vuln_finding_type:
+         EQUALS: ["malicious_package_finding"]
+   virtual_machine:
+     external_id: "i-8vb77tw69du22l9br0eb"
+     params: {}
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+control-104:
+ pod_map:
+   service_account:
+     - external_id: "300985193042630905"
+       params:
+         has_admin_privileges:
+           EQUALS: [true]
+     - external_id: "300443588490308515"
+       params:
+         has_high_privileges:
+           EQUALS: [false]
+   iam_binding:
+     - params:
+         access_types:
+           EQUALS: ["impersonate"]
+       external_id: "aliyun#4df4bfe0967fa331b9c4566b06c34a1a66636a9530b1cf1b48ac1c13aca72cb6#9bbb5fffd73f0a914fc150023b9f9725aa9137aad648c80fd76a14ed65cb9049#51a3fa8ec9acab7b53616bdbdd961a66f283a986d233b2fa0a7a81bee0e41d9d"
+     - external_id: "aliyun#24ee78e78e515d3168ed431355006535ff3feffdf7822eea507e206ea30cdf0f#113789e173b6479ba3bf0c8dfb8bd9fde3abb2b4452e7e591444cb26d1829421#d0edca3387e228483ff3259b0d7faab64d5198c698eccfbc9d7c83a5b396ec32"
+       params:
+         access_types:
+           EQUALS: ["admin"]
+   virtual_machine:
+     external_id: "i-uf62t779sw76yr9kfhr1"
+     params: {}
+   vulnerability_finding:
+     external_id: "0787e8e3-2b9a-5e03-8427-10b1a3233a9f##aliyun/virtual_machine##i-uf62t779sw76yr9kfhr1##CVE-2026-6100##package##platform-python-devel##3.6.8-75.0.1.1.al8"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2026-6100"
+     params: {}
+   access_role_permission:
+     external_id: "aliyun##*"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+ relationships:
+   - source: service_account
+     source_pod: 1
+     type: allows_access_to
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: entitles
+     with: service_account
+     with_pod: 2
+     reverse: false
+   - source: service_account
+     source_pod: 2
+     type: acting_as
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 2
+     reverse: true
+   - source: iam_binding
+     source_pod: 2
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-125:
+ pod_map:
+   virtual_machine:
+     external_id: "i-0527913c46a742232"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+       internet_exposure:
+         EQUALS: [true]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0527913c46a742232##CVE-2019-0230##/root/CVE-2023-50164/struts-2.3.8/lib/struts2-convention-plugin-2.3.8.jar##org.apache.struts:struts2-convention-plugin##2.3.8"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2019-0230"
+     params: {}
+   service_account:
+     external_id: "AROAQFLZDOTPPL5RPROJS"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+   iam_binding:
+     external_id: "aws#1a7b4920c43ffc3f5fcd947a7588439d8875d24c35e74096ef95bd34f8515c9a#8b3ed0bd44495994bfddc1aac144e91a40276406ea6b34679a165001d2483325#f9bb53bb50c2c8b9fbb6ede8b0639dbff63446c5fb62fb05f5682b074a48b04c"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   access_role_permission:
+     external_id: "aws##DeleteDBSnapshot"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   subscription:
+     external_id: "011528271070"
+     params: {}
+   application_endpoint:
+     external_id: "d1l78l21ynu6gg.cloudfront.net:443"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["medium"]
+ relationships:
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: acting_as
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: subscription
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-126:
+ pod_map:
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+       internet_exposure:
+         EQUALS: [true]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0de5c8ac823ded194##CVE-2019-17571##/root/struts2/pom.xml##log4j:log4j##1.2.9"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [true]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2019-17571"
+     params: {}
+   service_account:
+     external_id: "AROAQFLZDOTPPL5RPROJS"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+   iam_binding:
+     external_id: "aws#1a7b4920c43ffc3f5fcd947a7588439d8875d24c35e74096ef95bd34f8515c9a#8b3ed0bd44495994bfddc1aac144e91a40276406ea6b34679a165001d2483325#f9bb53bb50c2c8b9fbb6ede8b0639dbff63446c5fb62fb05f5682b074a48b04c"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   access_role_permission:
+     external_id: "aws##DeleteDBSnapshot"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   subscription:
+     external_id: "011528271070"
+     params: {}
+   application_endpoint:
+     external_id: "ec2-3-70-17-62.eu-central-1.compute.amazonaws.com:9800"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["medium", "high"]
+ relationships:
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: acting_as
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: subscription
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-518:
+ pod_map:
+   malware:
+     params:
+       confidence:
+         EQUALS: ["high", "medium"]
+       severity:
+         EQUALS: ["high"]
+     name: "Win32.Trojan.Trigona"
+   malware_finding:
+     name: "Win32.Trojan.Trigona"
+     params:
+       file_size_bytes:
+         GREATER_THAN: [200]
+   virtual_machine:
+     external_id: "tencentcloud##100020174348##ap-chengdu##ins-bfpbqklj"
+     params:
+       status:
+         EQUALS: ["Active"]
+ relationships:
+   - source: malware
+     source_pod: 1
+     type: instance_of
+     with: malware_finding
+     with_pod: 1
+     reverse: true
+   - source: malware_finding
+     source_pod: 1
+     type: infects
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+control-698:
+ pod_map:
+   database_server:
+     external_id: "msyql-ha-demo"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+       internet_exposure:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-northwest-1:555705842543:db:msyql-ha-demo##PII-024"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+   application_endpoint:
+     external_id: "msyql-ha-demo.cxemy06gqc6z.rds.cn-northwest-1.amazonaws.com.cn:3306"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: database_server
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+   - source: database_server
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-88:
+ pod_map:
+   application_endpoint:
+     external_id: "lane-prod-gw1-alb-k8s-1815589666.cn-northwest-1.elb.amazonaws.com.cn:443"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["medium"]
+   virtual_machine:
+     external_id: "i-084f13d5fd2a151a7"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-084f13d5fd2a151a7##CVE-2020-36185##/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/218/fs/opt/starrocks/fe/lib/hive-storage-api-2.8.1.jar##org.apache.hive:hive-storage-api##2.8.1"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2020-36185"
+     params: {}
+   service_account:
+     external_id: "AROAYCYVGHNXXP2ZWCAR5"
+     params: {}
+   iam_binding:
+     external_id: "aws#b717a2239c78e8d0ee37c7fad70edec20aa038a7625e7238975805f4a9e2893f#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["data"]
+   bucket:
+     external_id: "lane-cn-test-demo"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws-cn:s3:::lane-cn-test-demo##Financial-007"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: application_endpoint
+     source_pod: 1
+     type: serves
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: acting_as
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-95:
+ pod_map:
+   application_endpoint:
+     external_id: "awscn-postgresql-basic-edition.cxemy06gqc6z.rds.cn-northwest-1.amazonaws.com.cn:5432"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+   database_server:
+     external_id: "awscn-postgresql-basic-edition"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-northwest-1:555705842543:db:awscn-postgresql-basic-edition##Financial-016"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: application_endpoint
+     source_pod: 1
+     type: serves
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-287:
+ pod_map:
+   vulnerability:
+     params:
+       initial_access_vulnerability:
+         EQUALS: [true]
+     name: "CVE-2020-14060"
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0de5c8ac823ded194##CVE-2020-14060##/root/ActiveMQ/boot_mq_produce/pom.xml##org.springframework.boot:spring-boot-starter-activemq##2.1.5.RELEASE"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "ec2-3-70-17-62.eu-central-1.compute.amazonaws.com:9800"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+   lateral_movement_finding:
+     name: "Demo-VM 的横向移动风险"
+     params: {}
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: lateral_movement_finding
+     with_pod: 1
+     reverse: true
+control-289:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for group s3group"
+     params:
+       remediation_type:
+         DOES_NOT_EQUAL: ["delete_principal"]
+       unused_admin_permissions:
+         EQUALS: [false]
+       unused_data_permissions:
+         EQUALS: [true]
+   group:
+     external_id: "AGPAQFLZDOTPCPHVLJZIU"
+     params: {}
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: group
+     with_pod: 1
+     reverse: false
+control-295:
+ pod_map:
+   virtual_machine:
+     external_id: "i-0a6a5ba21e28cf295"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+       internet_exposure:
+         EQUALS: [true]
+   service_account:
+     external_id: "AROAYCYVGHNXXP2ZWCAR5"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+   iam_binding:
+     external_id: "aws#b717a2239c78e8d0ee37c7fad70edec20aa038a7625e7238975805f4a9e2893f#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   access_role_permission:
+     external_id: "aws##*"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   application_endpoint:
+     external_id: "api.gw1.app.lane-prod.gwm.com.cn:443"
+     params:
+       exposure_level_name:
+         EQUALS: ["medium", "high"]
+ relationships:
+   - source: virtual_machine
+     source_pod: 1
+     type: acting_as
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-296:
+ pod_map:
+   vulnerability:
+     name: "CVE-2024-41110"
+     params:
+       name:
+         EQUALS: ["CVE-2024-41110"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0a5677650dcd1dbad##CVE-2024-41110##/var/lib/docker/overlay2/20d1f5993620a0a48f8ecd498fe549c90d4601a944d5deb51a634088a4e9ccbe/diff/opt/gitlab/embedded/lib/ruby/gems/3.1.0/gems/devfile-0.0.25.pre.alpha1-x86_64-linux/ext/go.mod##github.com/docker/docker##v20.10.11+incompatible"
+     params: {}
+   virtual_machine:
+     external_id: "i-0a5677650dcd1dbad"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+       port:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+     external_id: "lane-prod-global-git-545215109.cn-north-1.elb.amazonaws.com.cn:443"
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-297:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for role AWS-QuickSetup-SSM-LocalExecutionRole"
+     params:
+       remediation_type:
+         DOES_NOT_EQUAL: ["delete_principal"]
+       unused_admin_permissions:
+         EQUALS: [false]
+       unused_high_permissions:
+         EQUALS: [true]
+   service_account:
+     external_id: "AROAQFLZDOTPLMACUJNBL"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+   iam_binding:
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+     external_id: "aws#4329fc89d3ddcb6e2d9511f4b478ead0234b0012f42ebcfb262879671d6901b0#cae228b6e946d4362bc1fb30b90a71fd6df13be82427f6cfc2b1801010381fda#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+   access_role_permission:
+     external_id: "aws##*"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-298:
+ pod_map:
+   application_endpoint:
+     external_id: "ec2-3-70-17-62.eu-central-1.compute.amazonaws.com:9800"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   service_account:
+     external_id: "AROAQFLZDOTPPL5RPROJS"
+     params: {}
+   iam_binding:
+     external_id: "aws#1a7b4920c43ffc3f5fcd947a7588439d8875d24c35e74096ef95bd34f8515c9a#61b2ea94bbacb751c152acbbd9c1ea1e26002a816eecf8b3c4453245d5a90618#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["data"]
+   bucket:
+     external_id: "test-flink-app"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws:s3:::test-flink-app##PII-022"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: application_endpoint
+     source_pod: 1
+     type: serves
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: acting_as
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-304:
+ pod_map:
+   service_account:
+     external_id: "AROAQFLZDOTPPOICO5KFL"
+     params:
+       has_admin_privileges:
+         EQUALS: [true]
+       inactive_90days:
+         EQUALS: [true]
+   iam_binding:
+     external_id: "aws#7628ff9539b02d8c8c259f44e8cb93b847e13a97ff2a35e7b484dd0505a37292#907769e9b487478f7cfcca60bdc33c8d2a429897b8d92b236ceb0cce28ed81a9#e7abf4ffb1022c4508b2f6e5fb4453f987d26d9a3cf294b6769352beb82f8189"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+   access_role_permission:
+     external_id: "aws##*"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+ relationships:
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-309:
+ pod_map:
+   secret_data:
+     name: "AWS Key(AccessKeyId=AKIAQFLZDOTPIZCC6HON)"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   user_account:
+     provider_id: "arn:aws:iam::011528271070:user/Demo-AWS-Account"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+       status:
+         EQUALS: ["Active"]
+   secret_finding:
+     external_id: "i-0de5c8ac823ded194##/root/1##332"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params: {}
+ relationships:
+   - source: secret_data
+     source_pod: 1
+     type: permits
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+control-313:
+ pod_map:
+   user_account:
+     external_id: "245333737913824211"
+     params:
+       has_admin_privileges:
+         EQUALS: [true]
+       has_mfa:
+         EQUALS: [false]
+       inactive_90days:
+         EQUALS: [false]
+       status:
+         EQUALS: ["Active"]
+   iam_binding:
+     external_id: "aliyun#738be65d42a03e99f2e7dcccce7ec68fd04918d0388526db26d0cb57d9588419#4586546a5fe7eec832e7c0848c42241e746caf49082bd43c43c81ed5d6be96c7#404d940a27041b6b0ba6a02c0626d0701673e7f983be69b8a282d504e6f8c866"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+   access_role_permission:
+     external_id: "aliyun##*"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-316:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-north-1:555705842543:db:dspm-test-demo-cn-north-1##PII-002"
+     params:
+       data_type:
+         EQUALS: ["PII", "Digital Identity"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "dspm-test-demo-cn-north-1"
+     params:
+       encrypted_at_rest:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+control-318:
+ pod_map:
+   data_finding:
+     finding_id: "qcs::postgres:ap-shanghai:uin/100020174348:instanceId/postgres-8bagxgkk##PII-005"
+     params:
+       data_type:
+         EQUALS: ["PII", "Digital Identity"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "postgres-8bagxgkk"
+     params:
+       requires_ssl:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+control-319:
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNXQOZVLHIZD"
+     params:
+       has_mfa:
+         EQUALS: [false]
+       inactive_90days:
+         EQUALS: [false]
+       native_type:
+         EQUALS: ["aliyun_ram_user", "aws_iam_user"]
+       status:
+         EQUALS: ["Active"]
+   iam_binding:
+     external_id: "aws#f5eceb11b48832c3268e08e039977da0745130f0724e2df49a973ca8d81c79a3#bff9661bac94d9c83381173efd305def219a552800406ebaf29f0bcaa1124a1b#9f22eec0622d917278d9181fcc6c6c2fa8ec670a3470a4c8f3a11edc2bb83ff8"
+     params:
+       access_types:
+         EQUALS: ["data"]
+   database_server:
+     external_id: "dspm-test-demo-pg-cn"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-north-1:555705842543:db:dspm-test-demo-pg-cn##DigitalIdentity-002"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: database_server
+     with_pod: 1
+     reverse: false
+   - source: database_server
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-325:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for role AmazonSageMakerProvisioning-011528271070"
+     params:
+       remediation_type:
+         DOES_NOT_EQUAL: ["delete_principal"]
+       unused_admin_permissions:
+         EQUALS: [true]
+   service_account:
+     external_id: "AROAQFLZDOTPHC44IRIWB"
+     params:
+       has_admin_privileges:
+         EQUALS: [true]
+   iam_binding:
+     external_id: "aws#2c8b3b9f2aef4dec162f8b1ee9c60afeb1032751137684983b6c9fc6ef18835e#b4351bca502695f219ca3d9e6514952afc6beae2194630d88540f759ab41f664#a21da5d7f1f53985be8063b3c79e2476ccaccd016c26fd43c53f3cdce9511cc6"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+   access_role_permission:
+     external_id: "aws##AttachRolePolicy"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-326:
+ pod_map:
+   user_account:
+     external_id: "245333737913824211"
+     params: {}
+   access_key:
+     external_id: "LTAI5t937KSkfdin5iPiuE3D##acs:ram::1386826053132869:user/zhangyu"
+     params:
+       active:
+         EQUALS: ["Inactive"]
+   iam_binding:
+     params:
+       access_types:
+         EQUALS: ["data"]
+     external_id: "aliyun#738be65d42a03e99f2e7dcccce7ec68fd04918d0388526db26d0cb57d9588419#3f593c459aa6dcc071dafb3a7ca0e1d433ab2777792ebea249f868ab0528fa11#48e2b321dfdc2b39b1ae88a0d87bd979a73c9b5e21aac200f02b390cacdd4463"
+   database_server:
+     external_id: "rm-8vb27kyolgiya782i"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "acs:rds:cn-zhangjiakou:1386826053132869:dbinstance/rm-8vb27kyolgiya782i##Financial-034"
+     params:
+       data_type:
+         EQUALS: ["Financial"]
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: database_server
+     with_pod: 1
+     reverse: false
+   - source: database_server
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-332:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for group admin"
+     params:
+       remediation_type:
+         DOES_NOT_EQUAL: ["delete_principal"]
+       unused_admin_permissions:
+         EQUALS: [true]
+   group:
+     external_id: "AGPAQFLZDOTPH5HJNLTFS"
+     params: {}
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: group
+     with_pod: 1
+     reverse: false
+control-334:
+ pod_map:
+   data_finding:
+     finding_id: "qcs::postgres:ap-shanghai:uin/100020174348:instanceId/postgres-8bagxgkk##Financial-009"
+     params:
+       data_type:
+         EQUALS: ["Financial"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "postgres-8bagxgkk"
+     params:
+       requires_ssl:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+control-350:
+ pod_map:
+   data_finding:
+     finding_id: "acs:oss:ap-southeast-7:1386826053132869:lane-dspm-test-oss-ap-southeast-7##Financial-032"
+     params:
+       data_type:
+         EQUALS: ["Financial"]
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     external_id: "acs:oss:ap-southeast-7:1386826053132869:lane-dspm-test-oss-ap-southeast-7"
+     params: {}
+   iam_binding:
+     external_id: "aliyun#b32e124aabffe1b181f134da544dd8422d20a21c2ab337f2ffd6eb3b230104ab#73ebc3ab484122ec591d8cdbe09d66225a04cb6ab82efdd514780ee77bf3c17f#c5a679a209417b6f4238cf272a3d4cc607774ba6af90d6a76eea0f2f419ba39d"
+     params:
+       access_types:
+         EQUALS: ["data"]
+   user_account:
+     external_id: "202506082119894401"
+     params: {}
+   excessive_access_finding:
+     name: "Alibaba Cloud excessive access for account iov-test-upload-oss"
+     params:
+       remediation_type:
+         EQUALS: ["delete_principal"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+   - source: bucket
+     source_pod: 1
+     type: allows_access_to
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: entitles
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: alerted_on
+     with: excessive_access_finding
+     with_pod: 1
+     reverse: true
+control-351:
+ pod_map:
+   service_account:
+     - external_id: "AROAQFLZDOTPPOICO5KFL"
+       params:
+         has_admin_privileges:
+           EQUALS: [true]
+         inactive_90days:
+           EQUALS: [true]
+     - external_id: "AROAQFLZDOTPBGB2P6NDH"
+       params: {}
+   iam_binding:
+     external_id: "aws#7628ff9539b02d8c8c259f44e8cb93b847e13a97ff2a35e7b484dd0505a37292#907769e9b487478f7cfcca60bdc33c8d2a429897b8d92b236ceb0cce28ed81a9#e7abf4ffb1022c4508b2f6e5fb4453f987d26d9a3cf294b6769352beb82f8189"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+ relationships:
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: service_account
+     source_pod: 1
+     type: acting_as
+     with: service_account
+     with_pod: 2
+     reverse: true
+control-357:
+ pod_map:
+   data_finding:
+     finding_id: "acs:oss:cn-zhangjiakou:1386826053132869:lane-test-demo-sensitive##PII-022"
+     params:
+       data_type:
+         EQUALS: ["PII", "Digital Identity"]
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     external_id: "acs:oss:cn-zhangjiakou:1386826053132869:lane-test-demo-sensitive"
+     params: {}
+   encryption_key:
+     external_id: "03a6ec11-6e1d-4a8c-9e58-1f52b26a424d"
+     params:
+       rotation:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+   - source: bucket
+     source_pod: 1
+     type: encrypts
+     with: encryption_key
+     with_pod: 1
+     reverse: true
+control-371:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for account tao.wang"
+     params:
+       unused_admin_permissions:
+         EQUALS: [true]
+   user_account:
+     external_id: "AIDAQFLZDOTPAEHQIYNGQ"
+     params:
+       native_type:
+         DOES_NOT_EQUAL: ["aliyun_root_user", "aws_iam_root_user"]
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: user_account
+     with_pod: 1
+     reverse: false
+control-372:
+ pod_map:
+   data_finding:
+     finding_id: "acs:oss:cn-heyuan:1386826053132869:lane-dspm-test-oss-heyuan##PII-075"
+     params:
+       data_type:
+         EQUALS: ["PII", "Digital Identity"]
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     external_id: "acs:oss:cn-heyuan:1386826053132869:lane-dspm-test-oss-heyuan"
+     params:
+       is_encrypted_at_rest:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+control-379:
+ pod_map:
+   secret_data:
+     name: "AWS Key(AccessKeyId=AKIAQFLZDOTPIZCC6HON)"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   user_account:
+     provider_id: "arn:aws:iam::011528271070:user/Demo-AWS-Account"
+     params:
+       status:
+         EQUALS: ["Active"]
+   iam_binding:
+     external_id: "aws#05fa0f4358387a46dde42e8d267b4cef3a7bb78b30a2d6265c505a6b7f7dfae0#cae228b6e946d4362bc1fb30b90a71fd6df13be82427f6cfc2b1801010381fda#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["data"]
+   bucket:
+     external_id: "lane-test-demo-object"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws:s3:::lane-test-demo-object##PII-002"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+   secret_finding:
+     external_id: "i-0de5c8ac823ded194##/root/demo-conf##332"
+     params: {}
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params: {}
+   application_endpoint:
+     external_id: "ec2-3-70-17-62.eu-central-1.compute.amazonaws.com:80"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: secret_data
+     source_pod: 1
+     type: permits
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-380:
+ pod_map:
+   data_finding:
+     finding_id: "acs:oss:cn-zhangjiakou:1386826053132869:lane-test-demo-sensitive##Financial-003"
+     params:
+       data_type:
+         EQUALS: ["Financial"]
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     external_id: "acs:oss:cn-zhangjiakou:1386826053132869:lane-test-demo-sensitive"
+     params: {}
+   encryption_key:
+     external_id: "03a6ec11-6e1d-4a8c-9e58-1f52b26a424d"
+     params:
+       rotation:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+   - source: bucket
+     source_pod: 1
+     type: encrypts
+     with: encryption_key
+     with_pod: 1
+     reverse: true
+control-392:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-north-1:555705842543:db:dspm-test-demo-pg-cn##PHI-009"
+     params:
+       data_type:
+         EQUALS: ["PHI"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "dspm-test-demo-pg-cn"
+     params:
+       encrypted_at_rest:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+control-393:
+ pod_map:
+   secret_data:
+     params:
+       secret_type:
+         EQUALS: ["saas_api_key"]
+     name: "Github Personal Access Token"
+   secret_finding:
+     external_id: "i-0f4283cbc22b0c3f7##/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/347/fs/code/utils/thirdparty/github/daily.py##577"
+     params:
+       secret_type:
+         EQUALS: ["saas_api_key"]
+   virtual_machine:
+     external_id: "i-0f4283cbc22b0c3f7"
+     params: {}
+   application_endpoint:
+     external_id: "lane-test-cn1-alb-1024142190.cn-northwest-1.elb.amazonaws.com.cn:443"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-415:
+ pod_map:
+   user_account:
+     external_id: "AIDAQFLZDOTPNNFRGXESP"
+     params:
+       native_type:
+         DOES_NOT_EQUAL: ["aliyun_root_user", "aws_iam_root_user"]
+       password_last_used:
+         BEFORE_THE_LAST:
+           amount: 90
+           unit: "days"
+   iam_binding:
+     params:
+       access_types:
+         EQUALS: ["data"]
+     external_id: "aws#8fce90d37d5e0af96186e0716c9abc9dc0fc93fcbee9f02f63c72f3391c94421#b25c0814e71ba73039762beec9b67efe747b8a62790c1bd6b301debb8ac62690#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+   bucket:
+     external_id: "lane-test-demo-object"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws:s3:::lane-test-demo-object##PII-033"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-442:
+ pod_map:
+   service_account:
+     external_id: "AROAQFLZDOTPPOICO5KFL"
+     params:
+       has_admin_privileges:
+         EQUALS: [true]
+   excessive_access_finding:
+     name: "AWS excessive access for role zy-assumerole-test3"
+     params:
+       unused_admin_permissions:
+         EQUALS: [true]
+   user_account:
+     external_id: "AIDAQFLZDOTPGLL4LSDNK"
+     params: {}
+   iam_binding:
+     external_id: "aws#7628ff9539b02d8c8c259f44e8cb93b847e13a97ff2a35e7b484dd0505a37292#907769e9b487478f7cfcca60bdc33c8d2a429897b8d92b236ceb0cce28ed81a9#e7abf4ffb1022c4508b2f6e5fb4453f987d26d9a3cf294b6769352beb82f8189"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+   access_role_permission:
+     external_id: "aws##*"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+ relationships:
+   - source: service_account
+     source_pod: 1
+     type: alerted_on
+     with: excessive_access_finding
+     with_pod: 1
+     reverse: true
+   - source: service_account
+     source_pod: 1
+     type: acting_as
+     with: user_account
+     with_pod: 1
+     reverse: true
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-443:
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNXYHZDT4AOJ"
+     params:
+       has_admin_privileges:
+         EQUALS: [true]
+   access_key:
+     external_id: "AKIAYCYVGHNX4E3L675Z##arn:aws-cn:iam::555705842543:user/liuxp"
+     params:
+       active:
+         EQUALS: ["Active"]
+       last_rotated_at:
+         BEFORE_THE_LAST:
+           amount: 12
+           unit: "months"
+       previously_used:
+         IN_THE_LAST:
+           amount: 90
+           unit: "days"
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+control-446:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for account test-xutu"
+     params:
+       unused_admin_permissions:
+         EQUALS: [true]
+   user_account:
+     external_id: "AIDAQFLZDOTPDYRH5L62I"
+     params:
+       has_admin_privileges:
+         EQUALS: [true]
+   access_key:
+     external_id: "AKIAQFLZDOTPMA7VP77V##arn:aws:iam::011528271070:user/test-xutu"
+     params:
+       active:
+         EQUALS: ["Active"]
+   iam_binding:
+     external_id: "aws#af75683858d4ded5e331787edb7d410b508d0aca3b8840c20c308ecfd2101181#1974ebbe1fdb9ff1f87537ecc043497528667c722ef7231050f61e04c813f123#46d291e004c7fbf2b3176d978168b9ffd48276aabcdbcbb2c47d5fd115dbce7d"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+   access_role_permission:
+     external_id: "aws##*"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-447:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for account BedrockAPIKey-rejf"
+     params:
+       remediation_type:
+         EQUALS: ["delete_principal"]
+       unused_admin_permissions:
+         EQUALS: [false]
+       unused_high_permissions:
+         EQUALS: [true]
+   user_account:
+     external_id: "AIDAQFLZDOTPDCAZP37YD"
+     params:
+       native_type:
+         DOES_NOT_EQUAL: ["aliyun_root_user", "aws_iam_root_user"]
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: user_account
+     with_pod: 1
+     reverse: false
+control-467:
+ pod_map:
+   user_account:
+     external_id: "AIDAQFLZDOTPNNFRGXESP"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+       native_type:
+         DOES_NOT_EQUAL: ["aliyun_root_user", "aws_iam_root_user"]
+       password_last_used:
+         BEFORE_THE_LAST:
+           amount: 90
+           unit: "days"
+   iam_binding:
+     external_id: "aws#8fce90d37d5e0af96186e0716c9abc9dc0fc93fcbee9f02f63c72f3391c94421#05871207b9b25b1d1f3ff0f9917eddfdf9db251ae6126851d675d69f9bf8be0d#9f22eec0622d917278d9181fcc6c6c2fa8ec670a3470a4c8f3a11edc2bb83ff8"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   access_role_permission:
+     external_id: "aws##*"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-473:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-north-1:555705842543:db:dspm-test-demo-pg-cn##Financial-016"
+     params:
+       data_type:
+         EQUALS: ["Financial"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "dspm-test-demo-pg-cn"
+     params:
+       encrypted_at_rest:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+control-487:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:s3:::lane-test-demo-cn##PII-045"
+     params:
+       data_type:
+         EQUALS: ["PII", "Digital Identity"]
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     external_id: "lane-test-demo-cn"
+     params: {}
+   iam_binding:
+     params:
+       access_types:
+         EQUALS: ["data"]
+     external_id: "aws#9bd4d833624c7caf8ac3c37de90d040eb246dc9b83c398f59ae72612e20f8211#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+   service_account:
+     external_id: "AROAYCYVGHNXSGLZDPU4U"
+     params: {}
+   excessive_access_finding:
+     name: "AWS excessive access for role AWSServiceRoleForAmazonGuardDutyMalwareProtection"
+     params:
+       remediation_type:
+         EQUALS: ["delete_principal"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+   - source: bucket
+     source_pod: 1
+     type: allows_access_to
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: entitles
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: alerted_on
+     with: excessive_access_finding
+     with_pod: 1
+     reverse: true
+control-521:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws:s3:::lane-test-demo-object##Financial-007"
+     params:
+       data_type:
+         EQUALS: ["Financial"]
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     external_id: "lane-test-demo-object"
+     params: {}
+   iam_binding:
+     params:
+       access_types:
+         EQUALS: ["data"]
+     external_id: "aws#431024f2fe979e1dfbafb50505ebb3c648e1ce36c4a61169587796562d5a31b8#b25c0814e71ba73039762beec9b67efe747b8a62790c1bd6b301debb8ac62690#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+   service_account:
+     external_id: "AROAQFLZDOTPPVWIEKRFJ"
+     params: {}
+   excessive_access_finding:
+     name: "AWS excessive access for role songt-test-flink"
+     params:
+       remediation_type:
+         EQUALS: ["delete_principal"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+   - source: bucket
+     source_pod: 1
+     type: allows_access_to
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: entitles
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: alerted_on
+     with: excessive_access_finding
+     with_pod: 1
+     reverse: true
+control-545:
+ pod_map:
+   data_finding:
+     finding_id: "acs:oss:ap-southeast-7:1386826053132869:lane-dspm-test-oss-ap-southeast-7##Financial-032"
+     params:
+       data_type:
+         EQUALS: ["Financial"]
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     external_id: "acs:oss:ap-southeast-7:1386826053132869:lane-dspm-test-oss-ap-southeast-7"
+     params:
+       is_encrypted_at_rest:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+control-546:
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNXUYQFBK2SO"
+     params: {}
+   access_key:
+     external_id: "AKIAYCYVGHNX4L6ZFVFM##arn:aws-cn:iam::555705842543:user/zhaojing"
+     params:
+       active:
+         EQUALS: ["Inactive"]
+   iam_binding:
+     params:
+       access_types:
+         EQUALS: ["data"]
+     external_id: "aws#7b2cb9bc50dbab66699c05572a80f54e31a0faef6ea865ecfd7e479bdf68a1f1#b7248716ece24cf2000e8ebb6630368913d1aa407c9092241e96e528584337bc#9f22eec0622d917278d9181fcc6c6c2fa8ec670a3470a4c8f3a11edc2bb83ff8"
+   database_server:
+     external_id: "dspm-test-demo-cn-north-1"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-north-1:555705842543:db:dspm-test-demo-cn-north-1##PHI-009"
+     params:
+       data_type:
+         EQUALS: ["PHI"]
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: database_server
+     with_pod: 1
+     reverse: false
+   - source: database_server
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-550:
+ pod_map:
+   user_account:
+     external_id: "AIDAQFLZDOTPDNTYEUBZD"
+     params:
+       has_admin_privileges:
+         EQUALS: [true]
+       has_mfa:
+         EQUALS: [false]
+       inactive_90days:
+         EQUALS: [true]
+       status:
+         EQUALS: ["Active"]
+   iam_binding:
+     external_id: "aws#d992c89f3f54720fdf998826d3881c37463ff56a9eac71eae5d386c9781d889d#1974ebbe1fdb9ff1f87537ecc043497528667c722ef7231050f61e04c813f123#46d291e004c7fbf2b3176d978168b9ffd48276aabcdbcbb2c47d5fd115dbce7d"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+   access_role_permission:
+     external_id: "aws##*"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-681:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:s3:::lane-cn-test-demo##PII-045"
+     params:
+       data_type:
+         EQUALS: ["PII", "Digital Identity"]
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     external_id: "lane-cn-test-demo"
+     params: {}
+   iam_binding:
+     params:
+       access_types:
+         EQUALS: ["data"]
+     external_id: "aws#9d99e84f620b7e90bd52902537bbf9ffe6ecfc33e730c58bb6a61139a56ad2f0#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+   user_account:
+     external_id: "AIDAYCYVGHNX7QYLD5M7L"
+     params: {}
+   excessive_access_finding:
+     name: "AWS excessive access for account neptune-dev"
+     params:
+       remediation_type:
+         EQUALS: ["delete_principal"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+   - source: bucket
+     source_pod: 1
+     type: allows_access_to
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: entitles
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: alerted_on
+     with: excessive_access_finding
+     with_pod: 1
+     reverse: true
+control-685:
+ pod_map:
+   database_server:
+     external_id: "msyql-ha-demo"
+     params: {}
+   application_endpoint:
+     external_id: "msyql-ha-demo.cxemy06gqc6z.rds.cn-northwest-1.amazonaws.com.cn:3306"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: database_server
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-687:
+ pod_map:
+   data_finding:
+     finding_id: "acs:oss:ap-northeast-2:1386826053132869:lane-dspm-test-oss-ap-northeast-2##Financial-007"
+     params:
+       short_id:
+         EQUALS: ["Financial-007"]
+   bucket:
+     external_id: "acs:oss:ap-northeast-2:1386826053132869:lane-dspm-test-oss-ap-northeast-2"
+     params:
+       is_encrypted_at_rest:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+control-697:
+ pod_map:
+   data_finding:
+     finding_id: "acs:rds:cn-zhangjiakou:1386826053132869:dbinstance/rm-8vb27kyolgiya782i##PHI-009"
+     params:
+       data_type:
+         EQUALS: ["PHI"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "rm-8vb27kyolgiya782i"
+     params: {}
+   iam_binding:
+     params:
+       access_types:
+         EQUALS: ["data"]
+     external_id: "aliyun#fca24bf55bd20425a2986873ec412982b0a9de14d0f9ac5e48d048935214d18c#3f593c459aa6dcc071dafb3a7ca0e1d433ab2777792ebea249f868ab0528fa11#48e2b321dfdc2b39b1ae88a0d87bd979a73c9b5e21aac200f02b390cacdd4463"
+   user_account:
+     external_id: "208900640450691049"
+     params: {}
+   excessive_access_finding:
+     name: "Alibaba Cloud excessive access for account lane-dev"
+     params:
+       remediation_type:
+         EQUALS: ["delete_principal"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: allows_access_to
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: entitles
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: alerted_on
+     with: excessive_access_finding
+     with_pod: 1
+     reverse: true
+control-700:
+ pod_map:
+   vulnerability:
+     params:
+       initial_access_vulnerability:
+         EQUALS: [true]
+     name: "CVE-2026-85396"
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0527913c46a742232##CVE-2026-85396##/opt/gitlab/embedded/service/gitlab-rails/Gemfile.lock##rubyzip##2.3.2"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   virtual_machine:
+     external_id: "i-0527913c46a742232"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "d1l78l21ynu6gg.cloudfront.net:443"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-148:
+ pod_map:
+   service_account:
+     external_id: "AROAQFLZDOTPJXW46J5TP"
+     params:
+       inactive_90days:
+         EQUALS: [true]
+       native_type:
+         DOES_NOT_EQUAL: ["aws_iam_root_user", "aliyun_root_user"]
+   iam_binding:
+     external_id: "aws#08be3d33a17a03d3b5877f607ccb06d95119b7b2156c6aaab0f07190bf732cae#cae228b6e946d4362bc1fb30b90a71fd6df13be82427f6cfc2b1801010381fda#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["data"]
+   bucket:
+     external_id: "lane-test-demo-object"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws:s3:::lane-test-demo-object##Financial-007"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-149:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for role lane-rde-cn1-eks-karpenter"
+     params:
+       unused_data_permissions:
+         EQUALS: [true]
+   service_account:
+     external_id: "AROAYCYVGHNXTGV7TM7MI"
+     params: {}
+   iam_binding:
+     external_id: "aws#c0f76c3928bc3cb557267753a279b728cf454578f16582e5f58f5151b3bd2566#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["data"]
+   bucket:
+     external_id: "lane-cn-test-demo"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws-cn:s3:::lane-cn-test-demo##PII-075"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-150:
+ pod_map:
+   service_account:
+     external_id: "AROAYCYVGHNX2GJVCEG7Z"
+     params:
+       _or:
+         - created_at:
+             IS_SET: false
+           has_high_privileges:
+             EQUALS: [true]
+           inactive_90days:
+             EQUALS: [true]
+         - created_at:
+             BEFORE_THE_LAST:
+               amount: 90
+               unit: "days"
+           has_high_privileges:
+             EQUALS: [true]
+           inactive_90days:
+             EQUALS: [true]
+   iam_binding:
+     external_id: "aws#19cec710d3d09c8946eaed9b8813819d9715b6bed004c3db100e77014a302ece#154336ce410f56d33cb0a37550cf5f8a22e581bc9bd852c939de3e73114d0a1f#c6bd099b12122617c35ef327b13f707f726c1a90d700c6980fb887635146367c"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   access_role_permission:
+     external_id: "aws##DeleteDBSnapshot"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   subscription:
+     external_id: "555705842543"
+     params: {}
+ relationships:
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: subscription
+     with_pod: 1
+     reverse: false
+control-151:
+ pod_map:
+   service_account:
+     external_id: "AROAYCYVGHNX52IY2OEAT"
+     params:
+       inactive_90days:
+         EQUALS: [true]
+       native_type:
+         DOES_NOT_EQUAL: ["aliyun_root_user", "aws_iam_root_user"]
+   iam_binding:
+     external_id: "aws#76edc89494a51eca4576d41622b2701894ec8660fc940a9c9038bd9f9bcc4aaf#bff9661bac94d9c83381173efd305def219a552800406ebaf29f0bcaa1124a1b#9f22eec0622d917278d9181fcc6c6c2fa8ec670a3470a4c8f3a11edc2bb83ff8"
+     params:
+       access_types:
+         EQUALS: ["data"]
+   database_server:
+     external_id: "dspm-test-demo-cn-north-1"
+     params: {}
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-north-1:555705842543:db:dspm-test-demo-cn-north-1##Financial-042"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: database_server
+     with_pod: 1
+     reverse: false
+   - source: database_server
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-153:
+ pod_map:
+   user_account:
+     external_id: "AIDAQFLZDOTPDNTYEUBZD"
+     params:
+       has_admin_privileges:
+         EQUALS: [true]
+       inactive_90days:
+         EQUALS: [true]
+       native_type:
+         DOES_NOT_EQUAL: ["aliyun_root_user", "aws_iam_root_user"]
+   iam_binding:
+     external_id: "aws#d992c89f3f54720fdf998826d3881c37463ff56a9eac71eae5d386c9781d889d#1974ebbe1fdb9ff1f87537ecc043497528667c722ef7231050f61e04c813f123#46d291e004c7fbf2b3176d978168b9ffd48276aabcdbcbb2c47d5fd115dbce7d"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+   access_role_permission:
+     external_id: "aws##*"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-154:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-northwest-1:555705842543:db:awscn-sqlserver-web-edition##PHI-009"
+     params:
+       data_type:
+         EQUALS: ["PHI"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "awscn-sqlserver-web-edition"
+     params: {}
+   iam_binding:
+     params:
+       access_types:
+         EQUALS: ["data"]
+     external_id: "aws#76edc89494a51eca4576d41622b2701894ec8660fc940a9c9038bd9f9bcc4aaf#b61d6fe99938a957674ef68ddbb28bea5bbd6beb69bbbcec54082590280fec0a#9f22eec0622d917278d9181fcc6c6c2fa8ec670a3470a4c8f3a11edc2bb83ff8"
+   service_account:
+     external_id: "AROAYCYVGHNX52IY2OEAT"
+     params: {}
+   excessive_access_finding:
+     name: "AWS excessive access for role lane-rde-cn1-tenant-tfmanager"
+     params:
+       remediation_type:
+         EQUALS: ["delete_principal"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: allows_access_to
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: entitles
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: alerted_on
+     with: excessive_access_finding
+     with_pod: 1
+     reverse: true
+control-155:
+ pod_map:
+   data_finding:
+     finding_id: "qcs::cdb:ap-shanghai:uin/100020174348:instanceId/cdb-83gl80lk##PHI-009"
+     params:
+       data_type:
+         EQUALS: ["PHI"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "cdb-83gl80lk"
+     params:
+       requires_ssl:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+control-156:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for account BedrockAPIKey-ush4"
+     params:
+       unused_admin_permissions:
+         EQUALS: [false]
+       unused_data_permissions:
+         EQUALS: [true]
+   user_account:
+     external_id: "AIDAQFLZDOTPJT367MW57"
+     params:
+       native_type:
+         DOES_NOT_EQUAL: ["aliyun_root_user", "aws_iam_root_user"]
+   raw_access_policy:
+     external_id: "ANPAZKAPJZG4ITL2W5IGN"
+     params: {}
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: excessive_access_finding
+     source_pod: 1
+     type: applies_to
+     with: raw_access_policy
+     with_pod: 1
+     reverse: false
+control-157:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for role AmazonSageMakerProvisioning-011528271070"
+     params:
+       remediation_type:
+         DOES_NOT_EQUAL: ["delete_principal"]
+       unused_admin_permissions:
+         EQUALS: [true]
+   service_account:
+     external_id: "AROAQFLZDOTPHC44IRIWB"
+     params:
+       has_admin_privileges:
+         EQUALS: [true]
+   iam_binding:
+     external_id: "aws#2c8b3b9f2aef4dec162f8b1ee9c60afeb1032751137684983b6c9fc6ef18835e#b4351bca502695f219ca3d9e6514952afc6beae2194630d88540f759ab41f664#a21da5d7f1f53985be8063b3c79e2476ccaccd016c26fd43c53f3cdce9511cc6"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+   access_role_permission:
+     external_id: "aws##AttachRolePolicy"
+     params:
+       access_types:
+         EQUALS: ["admin"]
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-158:
+ pod_map:
+   virtual_machine:
+     external_id: "tencentcloud##100020174348##ap-guangzhou##ins-79pgd8ao"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "106.53.80.131:33"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+   vulnerability_finding:
+     external_id: "b8e7f1f8-26f0-5fd8-9e57-96a114e1d495##tencentcloud/virtual_machine##ins-79pgd8ao##EOL-TECHNOLOGY##package##lua##5.4.6"
+     params:
+       severity:
+         DOES_NOT_EQUAL: ["low", "info"]
+       vuln_finding_type:
+         EQUALS: ["eol_finding"]
+ relationships:
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+control-164:
+ pod_map:
+   data_finding:
+     finding_id: "acs:oss:ap-southeast-6:1386826053132869:lane-dspm-test-oss-ap-southeast-6##Financial-003"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     external_id: "acs:oss:ap-southeast-6:1386826053132869:lane-dspm-test-oss-ap-southeast-6"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   iam_binding:
+     external_id: "aliyun#80eeb547505316280bdb5f14169ea5b01e14032ad04baf450fd914df31ca4e0f#73ebc3ab484122ec591d8cdbe09d66225a04cb6ab82efdd514780ee77bf3c17f#c5a679a209417b6f4238cf272a3d4cc607774ba6af90d6a76eea0f2f419ba39d"
+     params:
+       access_types:
+         EQUALS: ["data"]
+   user_account:
+     external_id: "200095580041660449"
+     params: {}
+   access_key:
+     external_id: "LTAI5t9qbkG8w9Pv5DNKC6VH##acs:ram::1386826053132869:user/iov-upload-oss"
+     params:
+       active:
+         EQUALS: ["Active"]
+       last_rotated_at:
+         BEFORE_THE_LAST:
+           amount: 90
+           unit: "days"
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+   - source: bucket
+     source_pod: 1
+     type: allows_access_to
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: entitles
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+control-165:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for account lane-test-console-cnapplogoutput"
+     params:
+       unused_data_permissions:
+         EQUALS: [true]
+   user_account:
+     external_id: "AIDAYCYVGHNXX6JGM3T6E"
+     params: {}
+   access_key:
+     external_id: "AKIAYCYVGHNXWQHKWZUN##arn:aws-cn:iam::555705842543:user/lane-test-console-cnapplogoutput"
+     params: {}
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+control-178:
+ pod_map:
+   secret_data:
+     name: "AWS Key(AccessKeyId=AKIAQFLZDOTPIZCC6HON)"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   user_account:
+     provider_id: "arn:aws:iam::011528271070:user/Demo-AWS-Account"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+       status:
+         EQUALS: ["Active"]
+   secret_finding:
+     external_id: "i-0de5c8ac823ded194##/root/1##332"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "ec2-3-70-17-62.eu-central-1.compute.amazonaws.com:80"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: secret_data
+     source_pod: 1
+     type: permits
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-188:
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNXSBA4UBGAX"
+     params:
+       has_admin_privileges:
+         EQUALS: [false]
+       has_high_privileges:
+         EQUALS: [true]
+   access_key:
+     external_id: "AKIAYCYVGHNXTEVDSFUR##arn:aws-cn:iam::555705842543:user/web-user"
+     params:
+       active:
+         EQUALS: ["Active"]
+       last_rotated_at:
+         BEFORE_THE_LAST:
+           amount: 12
+           unit: "months"
+       previously_used:
+         IN_THE_LAST:
+           amount: 90
+           unit: "days"
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+control-238:
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNX3CVAA6Q5R"
+     params:
+       has_admin_privileges:
+         EQUALS: [false]
+       has_high_privileges:
+         EQUALS: [true]
+   cloud_configuration_finding:
+     name: "IAM 用户的访问密钥应每 365 天轮换"
+     params:
+       rule_short_id:
+         EQUALS: ["IAM-87", "IAM-88"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+control-247:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for account lane-rde-console-cnapplogoutput"
+     params:
+       unused_high_permissions:
+         EQUALS: [true]
+   user_account:
+     external_id: "AIDAYCYVGHNXWNNTFRQQE"
+     params:
+       has_admin_privileges:
+         EQUALS: [false]
+       has_high_privileges:
+         EQUALS: [true]
+   access_key:
+     external_id: "AKIAYCYVGHNXW3MRH2FZ##arn:aws-cn:iam::555705842543:user/lane-rde-console-cnapplogoutput"
+     params:
+       active:
+         EQUALS: ["Active"]
+   iam_binding:
+     external_id: "aws#592534e9b3292a6078dd01c8d0dd49dbc803ba1357e460cf247dbefbaa5c0ae0#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+control-252:
+ pod_map:
+   user_account:
+     external_id: "202506082119894401"
+     params:
+       has_mfa:
+         EQUALS: [false]
+       inactive_90days:
+         EQUALS: [true]
+       native_type:
+         EQUALS: ["aliyun_ram_user", "aws_iam_user"]
+       status:
+         EQUALS: ["Active"]
+   iam_binding:
+     external_id: "aliyun#b32e124aabffe1b181f134da544dd8422d20a21c2ab337f2ffd6eb3b230104ab#9bbb5fffd73f0a914fc150023b9f9725aa9137aad648c80fd76a14ed65cb9049#c5a679a209417b6f4238cf272a3d4cc607774ba6af90d6a76eea0f2f419ba39d"
+     params:
+       access_types:
+         EQUALS: ["data"]
+   bucket:
+     external_id: "acs:oss:cn-hangzhou:1386826053132869:dspm-test-oss-hangzhou"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "acs:oss:cn-hangzhou:1386826053132869:dspm-test-oss-hangzhou##Financial-007"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-254:
+ pod_map:
+   data_finding:
+     finding_id: "acs:oss:ap-southeast-7:1386826053132869:lane-dspm-test-oss-ap-southeast-7##Financial-032"
+     params:
+       data_type:
+         EQUALS: ["Financial"]
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     external_id: "acs:oss:ap-southeast-7:1386826053132869:lane-dspm-test-oss-ap-southeast-7"
+     params:
+       is_encrypted_at_rest:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+control-255:
+ pod_map:
+   virtual_machine:
+     external_id: "i-0f9ada948059c9ee1"
+     params: {}
+   service_account:
+     external_id: "AROAYCYVGHNXXP2ZWCAR5"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+       inactive_90days:
+         EQUALS: [true]
+   iam_binding:
+     external_id: "aws#b717a2239c78e8d0ee37c7fad70edec20aa038a7625e7238975805f4a9e2893f#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   access_role_permission:
+     external_id: "aws##*"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+ relationships:
+   - source: virtual_machine
+     source_pod: 1
+     type: acting_as
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-266:
+ pod_map:
+   data_finding:
+     finding_id: "acs:oss:cn-wulanchabu:1386826053132869:lane-dspm-test-oss-wulanchabu##PII-002"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     external_id: "acs:oss:cn-wulanchabu:1386826053132869:lane-dspm-test-oss-wulanchabu"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   iam_binding:
+     params:
+       access_types:
+         EQUALS: ["data"]
+     external_id: "aliyun#462d74b9ec7faa490827f132a45af4d36e0b85a27c66bd34127e89231a640b8a#73ebc3ab484122ec591d8cdbe09d66225a04cb6ab82efdd514780ee77bf3c17f#c5a679a209417b6f4238cf272a3d4cc607774ba6af90d6a76eea0f2f419ba39d"
+   user_account:
+     external_id: "236982770307469152"
+     params: {}
+   access_key:
+     external_id: "LTAI5tHX5yYScMRBQ3nLMm54##acs:ram::1386826053132869:user/xiaofan"
+     params:
+       active:
+         EQUALS: ["Active"]
+       last_rotated_at:
+         BEFORE_THE_LAST:
+           amount: 12
+           unit: "months"
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+   - source: bucket
+     source_pod: 1
+     type: allows_access_to
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: entitles
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+#control-276:
+# pod_map:
+#   subscription:
+#     external_id: "011528271070"
+#   user_account:
+#     external_id: "AIDAQFLZDOTPB3V6ZIVCB"
+#   secret_data:
+#     name: "AWS Key(AccessKeyId=AKIAQFLZDOTPIZCC6HON)"
+#   secret_finding:
+#     external_id: "i-0jlfb93iky3vkhxt2l8a##/home/ecs-assist-user/all.key##353"
+#   virtual_machine:
+#     external_id: "i-0jlfb93iky3vkhxt2l8a"
+# relationships:
+#   subscription:
+#     contains:
+#       - user_account
+#   user_account:
+#     permits:
+#       - secret_data
+#   secret_data:
+#     instance_of:
+#       - secret_finding
+#   secret_finding:
+#     contains:
+#       - virtual_machine
+#   virtual_machine:
+#     contains:
+#       - subscription
+
+control-290:
+ pod_map:
+   user_account:
+     external_id: "AIDAQFLZDOTPDCAZP37YD"
+     params:
+       has_admin_privileges:
+         EQUALS: [false]
+       has_high_privileges:
+         EQUALS: [true]
+       has_mfa:
+         EQUALS: [false]
+       inactive_90days:
+         EQUALS: [true]
+       native_type:
+         EQUALS: ["aliyun_ram_user", "aws_iam_user"]
+       status:
+         EQUALS: ["Active"]
+   iam_binding:
+     external_id: "aws#820d90f02923d14834d03b7bf5f457b0ac0f668330fd620eb66ba3086c384127#8b3ed0bd44495994bfddc1aac144e91a40276406ea6b34679a165001d2483325#8c766782aba298c649c12eab4ceb5a46790da8c6dbac9af45826311281cb8129"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   access_role_permission:
+     external_id: "aws##PassRole"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-364:
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNX3CVAA6Q5R"
+     params:
+       has_admin_privileges:
+         EQUALS: [false]
+       has_high_privileges:
+         EQUALS: [true]
+       native_type:
+         EQUALS: ["aliyun_ram_user", "aws_iam_user"]
+   access_key:
+     external_id: "AKIAYCYVGHNXVWDWU4ZY##arn:aws-cn:iam::555705842543:user/sunwq"
+     params:
+       active:
+         EQUALS: ["Active"]
+       previously_used:
+         BEFORE_THE_LAST:
+           amount: 90
+           unit: "days"
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+control-382:
+ pod_map:
+   service_account:
+     external_id: "AROAYCYVGHNXQW3NBSNTN"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+       inactive_90days:
+         EQUALS: [true]
+   virtual_machine:
+     external_id: "i-036eee0dcfdf7d693"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "ec2-54-222-217-94.cn-north-1.compute.amazonaws.com.cn:31363"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: service_account
+     source_pod: 1
+     type: acting_as
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-437:
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNXYHZDT4AOJ"
+     params:
+       has_admin_privileges:
+         EQUALS: [true]
+   access_key:
+     external_id: "AKIAYCYVGHNX4E3L675Z##arn:aws-cn:iam::555705842543:user/liuxp"
+     params:
+       active:
+         EQUALS: ["Active"]
+       last_rotated_at:
+         BEFORE_THE_LAST:
+           amount: 90
+           unit: "days"
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+control-439:
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNXUW5VY42VI"
+     params:
+       has_admin_privileges:
+         EQUALS: [false]
+       has_high_privileges:
+         EQUALS: [true]
+   access_key:
+     external_id: "AKIAYCYVGHNXRHJCVUPG##arn:aws-cn:iam::555705842543:user/lane-rde-global-conn-token"
+     params:
+       active:
+         EQUALS: ["Active"]
+       last_rotated_at:
+         BEFORE_THE_LAST:
+           amount: 90
+           unit: "days"
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+control-440:
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNXYHZDT4AOJ"
+     params:
+       has_admin_privileges:
+         EQUALS: [true]
+   access_key:
+     external_id: "AKIAYCYVGHNX4E3L675Z##arn:aws-cn:iam::555705842543:user/liuxp"
+     params:
+       active:
+         EQUALS: ["Active"]
+       last_rotated_at:
+         BEFORE_THE_LAST:
+           amount: 12
+           unit: "months"
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+control-441:
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNX3CVAA6Q5R"
+     params:
+       has_admin_privileges:
+         EQUALS: [false]
+       has_high_privileges:
+         EQUALS: [true]
+   access_key:
+     external_id: "AKIAYCYVGHNXVWDWU4ZY##arn:aws-cn:iam::555705842543:user/sunwq"
+     params:
+       active:
+         EQUALS: ["Active"]
+       last_rotated_at:
+         BEFORE_THE_LAST:
+           amount: 12
+           unit: "months"
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+control-527:
+ pod_map:
+   malware:
+     params:
+       confidence:
+         EQUALS: ["high", "medium"]
+       severity:
+         EQUALS: ["high"]
+     name: "Win32.Trojan.ZippyLoader"
+   malware_finding:
+     name: "Win32.Trojan.ZippyLoader"
+     params:
+       file_size_bytes:
+         GREATER_THAN: [200]
+   virtual_machine:
+     external_id: "i-8vbi7cn2pbscp58m6cbk"
+     params:
+       status:
+         EQUALS: ["Inactive"]
+ relationships:
+   - source: malware
+     source_pod: 1
+     type: instance_of
+     with: malware_finding
+     with_pod: 1
+     reverse: true
+   - source: malware_finding
+     source_pod: 1
+     type: infects
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+control-173:
+
+ pod_map:
+   vulnerability:
+     name: "CVE-2021-45046"
+     params:
+       name:
+         EQUALS: ["CVE-2021-45046"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0ff15d14978c86555##CVE-2021-45046##/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/296/fs/opt/starrocks/fe/lib/metastore-client-hive3-0.2.14.jar##com.aliyun.datalake:metastore-client-hive3##0.2.14"
+     params: {}
+   virtual_machine:
+     external_id: "i-0ff15d14978c86555"
+     params: {}
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+#已更新数据
+control-174:
+
+ pod_map:
+   vulnerability:
+     name: "CVE-2021-45105"
+     params:
+       name:
+         EQUALS: ["CVE-2021-45105"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0a6a5ba21e28cf295##CVE-2021-45105##/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/337/fs/opt/starrocks/fe/lib/metastore-client-hive-common-0.2.14.jar##com.aliyun.datalake:metastore-client-hive-common##0.2.14"
+     params: {}
+   virtual_machine:
+     external_id: "i-0a6a5ba21e28cf295"
+     params: {}
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+#已更新数据
+#control-240:
+# pod_map:
+#   secret_data:
+#     name: "Tencent Cloud Key(AccessKeyId=AKIDXt45xe5JKAsRo00ncRAHIOQKG6n6HH8p)"
+#   user_account:
+#     provider_id: "qcs::cam:100044038376:root"
+#   secret_finding:
+#     external_id: "i-0de5c8ac823ded194##/root/1##147"
+#   virtual_machine:
+#     external_id: "i-0de5c8ac823ded194"
+# relationships:
+#   secret_data:
+#     permits:
+#       - user_account
+#     instance_of:
+#       - secret_finding
+#   secret_finding:
+#     contains:
+#       - virtual_machine
+#user_account资产是发现的资产，无法扫描。
+
+control-293:
+
+ pod_map:
+   vulnerability:
+     name: "CVE-2021-44228"
+     params:
+       name:
+         EQUALS: ["CVE-2021-44228"]
+   vulnerability_finding:
+     name: "CVE-2021-44228"
+     params: {}
+   virtual_machine:
+     external_id: "i-8vbg2opl4rirf3ad9mrh"
+     params:
+       has_high_privileges:
+         EQUALS: [false]
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+control-400:
+
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for role eks-test-xiaofan-222"
+     params:
+       remediation_type:
+         DOES_NOT_EQUAL: ["delete_principal"]
+       unused_admin_permissions:
+         EQUALS: [false]
+       unused_data_permissions:
+         EQUALS: [false]
+       unused_high_permissions:
+         EQUALS: [false]
+   service_account:
+     external_id: "AROAQFLZDOTPLUIQX3N4T"
+     params: {}
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: service_account
+     with_pod: 1
+     reverse: false
+control-401:
+
+ pod_map:
+   user_account:
+     external_id: "252564344459588205"
+     params:
+       has_admin_privileges:
+         EQUALS: [false]
+       has_high_privileges:
+         EQUALS: [false]
+       native_type:
+         EQUALS: ["aws_iam_user", "aliyun_ram_user"]
+   access_key:
+     external_id: "LTAI5t5jPM172b6Fvf4kToFQ##acs:ram::1386826053132869:user/tip-readonly"
+     params:
+       _and:
+         - active:
+             EQUALS: ["Active"]
+         - _or:
+             - previously_used:
+                 BEFORE_THE_LAST:
+                   amount: 90
+                   unit: "days"
+             - created_at:
+                 BEFORE_THE_LAST:
+                   amount: 7
+                   unit: "days"
+               ever_used:
+                 EQUALS: [false]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+#已更新数据
+control-402:
+
+ pod_map:
+   application_endpoint:
+     external_id: "161.189.197.85:443"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+       http_content_type:
+         EQUALS: ["application/json"]
+       http_get_status:
+         CONTAINS: ["200"]
+   virtual_machine:
+     external_id: "i-070594a9c4f32a258"
+     params: {}
+ relationships:
+   - source: application_endpoint
+     source_pod: 1
+     type: serves
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+control-404:
+ pod_map:
+   bucket:
+     external_id: "lane-test-demo-cn"
+     params:
+       versioning_enabled:
+         EQUALS: [false]
+   data_finding:
+     finding_id: "arn:aws-cn:s3:::lane-test-demo-cn##PII-001"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+#已更新数据
+
+control-405:
+
+ pod_map:
+   bucket:
+     external_id: "lane-test-demo-sensitive"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   cloud_configuration_finding:
+     name: "S3 存储桶应启用对象锁"
+     params:
+       rule_short_id:
+         EQUALS: ["Bucket-45"]
+   data_finding:
+     finding_id: "arn:aws:s3:::lane-test-demo-sensitive##Financial-009"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: bucket
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+#已更新数据
+
+control-406:
+
+ pod_map:
+   bucket:
+     external_id: "acs:oss:ap-southeast-7:1386826053132869:lane-dspm-test-oss-ap-southeast-7"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+       is_logging_enabled:
+         EQUALS: [false]
+   data_finding:
+     finding_id: "acs:oss:ap-southeast-7:1386826053132869:lane-dspm-test-oss-ap-southeast-7##PII-032"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+#已更新数据
+
+control-407:
+
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNXUW5VY42VI"
+     params:
+       has_admin_privileges:
+         EQUALS: [false]
+       has_high_privileges:
+         EQUALS: [true]
+       native_type:
+         EQUALS: ["aws_iam_user", "aliyun_ram_user"]
+   access_key:
+     external_id: "AKIAYCYVGHNXRHJCVUPG##arn:aws-cn:iam::555705842543:user/lane-rde-global-conn-token"
+     params:
+       active:
+         EQUALS: ["Active"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+#更新数据
+
+#control-408:
+# pod_map:
+#   virtual_machine:
+#     external_id: "i-8vb751x9omt7irn1ilof"
+#   application_endpoint:
+#     external_id: "39.98.64.62:22"
+# relationships:
+#   virtual_machine:
+#     serves:
+#       - application_endpoint
+#Linux大小写问题
+#control-410:
+#
+# pod_map:
+#
+#   secret_data:
+#
+#     name: "SSH Authorized Key"
+#
+#   secret_finding:
+#
+#     external_id: "i-8vb2ic9tapm1u2179x7w##/root/.ssh/id_rsa##35"
+#
+#   virtual_machine:
+#
+#     external_id: "i-8vb2ic9tapm1u2179x7w"
+#
+# relationships:
+#
+#   secret_data:
+#
+##     contains:
+##
+##       - secret_data
+#
+#     instance_of:
+#
+#       - secret_finding
+#
+#   secret_finding:
+#
+#     contains:
+#
+#       - virtual_machine
+# 已更新数据
+
+control-411:
+ pod_map:
+   user_account:
+     external_id: "203362647907469005"
+     params:
+       has_high_privileges:
+         EQUALS: [false]
+       has_mfa:
+         EQUALS: [false]
+       inactive_90days:
+         EQUALS: [true]
+ relationships: []
+control-418:
+
+ pod_map:
+   vulnerability:
+     name: "CVE-2022-22965"
+     params:
+       name:
+         EQUALS: ["CVE-2022-22965"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0de5c8ac823ded194##CVE-2022-22965##/root/struts2/plugins/pom.xml##org.springframework:spring-web##3.0.5.RELEASE"
+     params: {}
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params: {}
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+# 已更新数据
+
+control-435:
+
+ pod_map:
+   user_account:
+     external_id: "252564344459588205"
+     params:
+       has_admin_privileges:
+         EQUALS: [false]
+       has_high_privileges:
+         EQUALS: [false]
+   access_key:
+     external_id: "LTAI5t5jPM172b6Fvf4kToFQ##acs:ram::1386826053132869:user/tip-readonly"
+     params:
+       active:
+         EQUALS: ["Active"]
+       last_rotated_at:
+         BEFORE_THE_LAST:
+           amount: 12
+           unit: "months"
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+control-444:
+
+ pod_map:
+   user_account:
+     external_id: "252564344459588205"
+     params:
+       has_admin_privileges:
+         EQUALS: [false]
+       has_high_privileges:
+         EQUALS: [false]
+   access_key:
+     external_id: "LTAI5t5jPM172b6Fvf4kToFQ##acs:ram::1386826053132869:user/tip-readonly"
+     params:
+       active:
+         EQUALS: ["Active"]
+       last_rotated_at:
+         BEFORE_THE_LAST:
+           amount: 90
+           unit: "days"
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: owns
+     with: access_key
+     with_pod: 1
+     reverse: false
+control-449:
+ pod_map:
+   secret_data:
+     name: "Tencent Cloud Key(AccessKeyId=AKIDhLwWt1ua2FDwcQDpDTpDc0QuOuSxX8mI)"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   user_account:
+     name: "Discovered:100052789823"
+     params:
+       name:
+         STARTS_WITH: ["Discovered:"]
+   secret_finding:
+     external_id: "i-048840eed81518323##/home/ubuntu/tc-real.key##129"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   virtual_machine:
+     external_id: "i-048840eed81518323"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "52.81.31.248:80"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: secret_data
+     source_pod: 1
+     type: permits
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-450:
+
+ pod_map:
+   bucket:
+     external_id: "acs:oss:us-east-1:1386826053132869:lane-dspm-test-oss-us-east-1"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   encryption_key:
+     external_id: "66860299-89f7-431c-922a-253e7c6a7317"
+     params:
+       rotation:
+         EQUALS: [false]
+   data_finding:
+     finding_id: "acs:oss:us-east-1:1386826053132869:lane-dspm-test-oss-us-east-1##DigitalIdentity-001"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: bucket
+     source_pod: 1
+     type: encrypts
+     with: encryption_key
+     with_pod: 1
+     reverse: true
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+# 秘钥轮转问题
+control-458:
+
+ pod_map:
+   vulnerability:
+     name: "CVE-2021-44228"
+     params:
+       name:
+         EQUALS: ["CVE-2021-44228"]
+   vulnerability_finding:
+     name: "CVE-2021-44228"
+     params: {}
+   virtual_machine:
+     external_id: "i-8vbg2opl4rirf3ad9mrh"
+     params:
+       has_high_privileges:
+         EQUALS: [false]
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+# 漏洞原因
+control-472:
+
+ pod_map:
+   vulnerability:
+     name: "CVE-2021-44832"
+     params:
+       name:
+         EQUALS: ["CVE-2021-44832"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0a3c6cb600987c92f##CVE-2021-44832##/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/330/fs/opt/starrocks/fe/lib/metastore-client-hive-common-0.2.14.jar##com.aliyun.datalake:metastore-client-hive-common##0.2.14"
+     params: {}
+   virtual_machine:
+     external_id: "i-0a3c6cb600987c92f"
+     params: {}
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+control-516:
+
+ pod_map:
+   database_server:
+     external_id: "test-william-mysql"
+     params:
+       native_type:
+         EQUALS: ["aws_rds_aurora_mysql_instance", "aws_rds_aurora_postgresql_instance", "aws_rds_cluster_mysql_instance", "aws_rds_cluster_sqlserver_instance", "aws_rds_mysql_instance", "aws_rds_sqlserver_instance", "aws_rds_postgresql_instance", "aws_rds_oracle_instance", "aws_rds_mariadb_instance"]
+   network_interface:
+     external_id: "fakearn:aws:rds:eu-central-1:011528271070:db:test-william-mysql/subnet-079304366c6338cbe"
+     params: {}
+   subnet:
+     external_id: "subnet-079304366c6338cbe"
+     params: {}
+   route_table:
+     external_id: "rtb-0694f5f134780684c"
+     params: {}
+   routing_rule:
+     external_id: "rtb-0694f5f134780684c##0.0.0.0/0##igw-0788282d1a662efb2"
+     params:
+       destination_address:
+         EQUALS: ["0.0.0.0/0", "::/0"]
+   gateway:
+     external_id: "igw-0788282d1a662efb2"
+     params:
+       native_type:
+         EQUALS: ["aws_internet_gateway"]
+ relationships:
+   - source: database_server
+     source_pod: 1
+     type: contains
+     with: network_interface
+     with_pod: 1
+     reverse: false
+   - source: network_interface
+     source_pod: 1
+     type: inside
+     with: subnet
+     with_pod: 1
+     reverse: false
+   - source: subnet
+     source_pod: 1
+     type: applies_to
+     with: route_table
+     with_pod: 1
+     reverse: true
+   - source: route_table
+     source_pod: 1
+     type: contains
+     with: routing_rule
+     with_pod: 1
+     reverse: false
+   - source: routing_rule
+     source_pod: 1
+     type: routes_traffic_to
+     with: gateway
+     with_pod: 1
+     reverse: false
+control-480:
+
+ pod_map:
+   kubernetes_cluster:
+     external_id: "a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67"
+     params:
+       kubernetes_flavor:
+         EQUALS: ["amazon_elastic_kubernetes_service"]
+   namespace:
+     external_id: "k8s/namespace/a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67/kube-public"
+     params: {}
+ relationships:
+   - source: kubernetes_cluster
+     source_pod: 1
+     type: contains
+     with: namespace
+     with_pod: 1
+     reverse: false
+control-481:
+ pod_map:
+   kubernetes_cluster:
+     external_id: "0910cee7fa1e69ab1337105654483c68e2d783e0e6fe9ad65f683bd72b7c94a8"
+     params:
+       kubernetes_flavor:
+         EQUALS: ["amazon_elastic_kubernetes_service"]
+   pod:
+     external_id: "k8s/pod/0910cee7fa1e69ab1337105654483c68e2d783e0e6fe9ad65f683bd72b7c94a8/test-alb/app2-5cf7f87764-p94zw"
+     params:
+       is_default_security_context:
+         EQUALS: [true]
+ relationships:
+   - source: kubernetes_cluster
+     source_pod: 1
+     type: contains
+     with: pod
+     with_pod: 1
+     reverse: false
+control-484:
+ pod_map:
+   virtual_machine:
+     external_id: "i-8vbg2opl4rirf3ad9mrh"
+     params: {}
+   vulnerability_finding:
+     external_id: "b8e7f1f8-26f0-5fd8-9e57-96a114e1d495##aliyun/virtual_machine##i-8vbg2opl4rirf3ad9mrh##EOL-OPERATING-SYSTEM##os##CentOS##7.9.2009"
+     params:
+       detection_method:
+         EQUALS: ["operating_system"]
+       severity:
+         EQUALS: ["high", "critical"]
+   container:
+     external_id: "a2be8ef5b3388da712a7b5f8dea1f6b5685e2f4e56edf7abc7344c69bcaacfd6"
+     params: {}
+ relationships:
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: runs
+     with: container
+     with_pod: 1
+     reverse: false
+control-497:
+
+ pod_map:
+   virtual_network:
+     external_id: "vpc-0719f4c15f3c5d312"
+     params:
+       is_default:
+         EQUALS: [true]
+       native_type:
+         EQUALS: ["aws_vpc"]
+   subnet:
+     external_id: "subnet-0f2cf364bee3babb9"
+     params: {}
+   network_interface:
+     params: {}
+     external_id: "eni-03c70661832f1c09b"
+   virtual_machine:
+     external_id: "i-0fc4fc91c93d83c5c"
+     params: {}
+ relationships:
+   - source: virtual_network
+     source_pod: 1
+     type: inside
+     with: subnet
+     with_pod: 1
+     reverse: true
+   - source: subnet
+     source_pod: 1
+     type: inside
+     with: network_interface
+     with_pod: 1
+     reverse: true
+   - source: network_interface
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+control-513:
+
+ pod_map:
+   kubernetes_cluster:
+     external_id: "a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67"
+     params:
+       kubernetes_flavor:
+         EQUALS: ["amazon_elastic_kubernetes_service"]
+   kubernetes_node:
+     external_id: "k8s/node/a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67/ip-172-31-44-145.cn-north-1.compute.internal"
+     params: {}
+   virtual_machine:
+     external_id: "i-036eee0dcfdf7d693"
+     params: {}
+   network_interface:
+     external_id: "eni-09b54f3c7122ae1e9"
+     params: {}
+   network_address:
+     external_id: "arn:aws-cn:ec2:cn-north-1:555705842543:network-interface/eni-09b54f3c7122ae1e9##54.222.217.94"
+     params:
+       is_public:
+         EQUALS: [true]
+ relationships:
+   - source: kubernetes_cluster
+     source_pod: 1
+     type: contains
+     with: kubernetes_node
+     with_pod: 1
+     reverse: false
+   - source: kubernetes_node
+     source_pod: 1
+     type: serves
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: contains
+     with: network_interface
+     with_pod: 1
+     reverse: false
+   - source: network_interface
+     source_pod: 1
+     type: owns
+     with: network_address
+     with_pod: 1
+     reverse: false
+control-10:
+ pod_map:
+   secret_data:
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+     name: "AWS Key(AccessKeyId=AKIAQFLZDOTPIZCC6HON)"
+   user_account:
+     provider_id: "arn:aws:iam::011528271070:user/Demo-AWS-Account"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+   iam_binding:
+     external_id: "aws#05fa0f4358387a46dde42e8d267b4cef3a7bb78b30a2d6265c505a6b7f7dfae0#cae228b6e946d4362bc1fb30b90a71fd6df13be82427f6cfc2b1801010381fda#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   access_role_permission:
+     external_id: "aws##*"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   secret_finding:
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+     external_id: "i-0de5c8ac823ded194##/root/demo-conf##332"
+   virtual_machine:
+     params:
+       internet_exposure:
+         EQUALS: [true]
+     external_id: "i-0de5c8ac823ded194"
+   application_endpoint:
+     external_id: "3.70.17.62:80"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["RDP", "SSH", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0de5c8ac823ded194##CVE-2020-17530##/root/struts2/plugins/gxp/pom.xml##org.apache.struts:struts2-core##2.3.1-SNAPSHOT"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2020-17530"
+     params: {}
+ relationships:
+   - source: secret_data
+     source_pod: 1
+     type: permits
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+control-40:
+ pod_map:
+   secret_data:
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+     name: "AWS Key(AccessKeyId=AKIAQFLZDOTPIZCC6HON)"
+   user_account:
+     provider_id: "arn:aws:iam::011528271070:user/Demo-AWS-Account"
+     params: {}
+   iam_binding:
+     external_id: "aws#05fa0f4358387a46dde42e8d267b4cef3a7bb78b30a2d6265c505a6b7f7dfae0#cae228b6e946d4362bc1fb30b90a71fd6df13be82427f6cfc2b1801010381fda#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["data"]
+   bucket:
+     external_id: "lane-test-demo-object"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws:s3:::lane-test-demo-object##PII-075"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+   secret_finding:
+     external_id: "i-0de5c8ac823ded194##/root/1##332"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params: {}
+   application_endpoint:
+     external_id: "3.70.17.62:80"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high"]
+   vulnerability_finding:
+     external_id: "7064c8f1-7cdb-5fe4-a5db-cf6757b6ed7b##aws/virtual_machine##i-0de5c8ac823ded194##CVE-2026-24061##package##telnet##0.17+2.5-3ubuntu4.2"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2026-24061"
+     params: {}
+ relationships:
+   - source: secret_data
+     source_pod: 1
+     type: permits
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+control-55:
+ pod_map:
+   predefined_group:
+     external_id: "allUsers"
+     params:
+       predefined_group_type:
+         EQUALS: ["all_user", "authenticated_user"]
+   iam_binding:
+     external_id: "aws#a28634bdacd1989585311aa4e1b720fb2ed9257442b9f14cba999d477d77136f#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["read", "list", "data"]
+   bucket:
+     external_id: "lane-test-demo-cn"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "lane-test-demo-cn.s3.cn-north-1.amazonaws.com.cn:80"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+   data_finding:
+     finding_id: "arn:aws-cn:s3:::lane-test-demo-cn##PII-001"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: predefined_group
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-64:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-northwest-1:555705842543:db:awscn-sqlserver-express-edition##PHI-009"
+     params:
+       data_type:
+         EQUALS: ["PHI"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "awscn-sqlserver-express-edition"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   subscription:
+     external_id: "555705842543"
+     params: {}
+   cloud_configuration_finding:
+     name: "IAM 密码策略应要求包含至少一个特殊符号"
+     params:
+       rule_short_id:
+         EQUALS: ["IAM-25", "IAM-28", "IAM-29", "IAM-30", "IAM-31", "IAM-32", "IAM-57", "IAM-7", "IAM-8", "IAM-9", "IAM-10", "IAM-11"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 1
+     reverse: true
+   - source: subscription
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+control-78:
+ pod_map:
+   predefined_group:
+     external_id: "allUsers"
+     params:
+       predefined_group_type:
+         EQUALS: ["all_user", "authenticated_user"]
+   iam_binding:
+     external_id: "aws#a28634bdacd1989585311aa4e1b720fb2ed9257442b9f14cba999d477d77136f#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["data", "read", "list"]
+   bucket:
+     external_id: "lane-test-demo-cn"
+     params:
+       public_access_types:
+         EQUALS: ["read", "list", "data"]
+   application_endpoint:
+     external_id: "lane-test-demo-cn.s3.cn-north-1.amazonaws.com.cn:443"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: predefined_group
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-80:
+ pod_map:
+   application_endpoint:
+     external_id: "lane-test-demo-cn.s3.cn-north-1.amazonaws.com.cn:80"
+     params:
+       http_content_type:
+         CONTAINS: ["application/xml"]
+       http_get_status:
+         CONTAINS: ["200"]
+   bucket:
+     external_id: "lane-test-demo-cn"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+       public_access_types:
+         EQUALS: ["data"]
+   data_finding:
+     finding_id: "arn:aws-cn:s3:::lane-test-demo-cn##PII-001"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: application_endpoint
+     source_pod: 1
+     type: serves
+     with: bucket
+     with_pod: 1
+     reverse: true
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-81:
+ pod_map:
+   predefined_group:
+     external_id: "allUsers"
+     params:
+       predefined_group_type:
+         EQUALS: ["all_user", "authenticated_user"]
+   iam_binding:
+     external_id: "aws#a28634bdacd1989585311aa4e1b720fb2ed9257442b9f14cba999d477d77136f#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["high_privilege", "write", "admin"]
+   bucket:
+     external_id: "lane-test-demo-cn"
+     params:
+       public_access_types:
+         EQUALS: ["high_privilege", "write", "admin"]
+   application_endpoint:
+     external_id: "lane-test-demo-cn.s3.cn-north-1.amazonaws.com.cn:443"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: predefined_group
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-90:
+ pod_map:
+   virtual_machine:
+     external_id: "i-8vbi7cn2pbscp58m6cbk"
+     params:
+       has_high_privileges:
+         EQUALS: [false]
+   lateral_movement_finding:
+     name: "Demo-test-aliyun 的横向移动风险"
+     params:
+       type:
+         EQUALS: ["escalation_to_admin", "escalation_to_kubernetes_cluster_admin"]
+   vulnerability_finding:
+     external_id: "94343e0e-d844-57d2-9bfb-24aa9c20060a##aliyun/virtual_machine##i-8vbi7cn2pbscp58m6cbk##MAL-2025-47141##/root/mv/go-iot-platform/ant-react/pnpm-lock.yaml##@ctrl/tinycolor##3.6.1"
+     params:
+       vuln_finding_type:
+         EQUALS: ["malicious_package_finding"]
+ relationships:
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: lateral_movement_finding
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+control-102:
+ pod_map:
+   secret_data:
+     name: "AWS Key(AccessKeyId=AKIAQFLZDOTPIZCC6HON)"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   user_account:
+     name: "Demo-AWS-Account"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+   iam_binding:
+     external_id: "aws#05fa0f4358387a46dde42e8d267b4cef3a7bb78b30a2d6265c505a6b7f7dfae0#cae228b6e946d4362bc1fb30b90a71fd6df13be82427f6cfc2b1801010381fda#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   access_role_permission:
+     external_id: "aws##*"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   secret_finding:
+     external_id: "i-0618cda2e650045c5##/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/3335/fs/code/cwpp_simulate_spite/1##332"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   virtual_machine:
+     external_id: "i-0618cda2e650045c5"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "api.cn1.backoffice.lane-rde.gwm.com.cn:443"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["RDP", "SSH", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["medium"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0618cda2e650045c5##CVE-2024-1135##/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/34302/fs/code/requirements.txt##gunicorn##20.1"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2024-1135"
+     params: {}
+   subscription:
+     external_id: "555705842543"
+     params: {}
+ relationships:
+   - source: secret_data
+     source_pod: 1
+     type: permits
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 1
+     reverse: true
+control-103:
+ pod_map:
+   secret_data:
+     name: "AWS Key(AccessKeyId=AKIAQFLZDOTPIZCC6HON)"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   user_account:
+     name: "Demo-AWS-Account"
+     params: {}
+   iam_binding:
+     external_id: "aws#05fa0f4358387a46dde42e8d267b4cef3a7bb78b30a2d6265c505a6b7f7dfae0#cae228b6e946d4362bc1fb30b90a71fd6df13be82427f6cfc2b1801010381fda#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["data"]
+   bucket:
+     external_id: "lane-test-demo-object"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws:s3:::lane-test-demo-object##DigitalIdentity-016"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+   secret_finding:
+     external_id: "i-0618cda2e650045c5##/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/3335/fs/code/cwpp_simulate_spite/1##332"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   virtual_machine:
+     external_id: "i-0618cda2e650045c5"
+     params: {}
+   application_endpoint:
+     external_id: "lane-rde-cn1-alb-703649783.cn-northwest-1.elb.amazonaws.com.cn:443"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["medium"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0618cda2e650045c5##CVE-2024-1135##/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/31482/fs/code/requirements.txt##gunicorn##20.1"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2024-1135"
+     params: {}
+ relationships:
+   - source: secret_data
+     source_pod: 1
+     type: permits
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+control-106:
+ pod_map:
+   virtual_machine:
+     - external_id: "i-0de5c8ac823ded194"
+       params:
+         internet_exposure:
+           EQUALS: [true]
+     - external_id: "i-0527913c46a742232"
+       params:
+         external_id:
+           DOES_NOT_EQUAL: "i-0de5c8ac823ded194"
+   secret_finding:
+     - external_id: "i-0de5c8ac823ded194##/root/.ssh/id_ed25519##35"
+       params: {}
+     - external_id: "i-0527913c46a742232##/root/.ssh/authorized_keys##567"
+       params: {}
+   secret_data:
+     - name: "OpenSSH Private Key"
+       params:
+         secret_type:
+           EQUALS: ["private_key"]
+     - name: "Public Key"
+       params:
+         secret_type:
+           EQUALS: ["public_key"]
+     - name: "SSH Authorized Key"
+       params:
+         secret_type:
+           EQUALS: ["ssh_authorized_key"]
+   application_endpoint:
+     external_id: "ec2-3-70-17-62.eu-central-1.compute.amazonaws.com:9800"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0de5c8ac823ded194##CVE-2021-31805##/root/struts2/apps/showcase/pom.xml##org.apache.struts:struts2-core##2.3.1-SNAPSHOT"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2021-31805"
+     params: {}
+ relationships:
+   - source: virtual_machine
+     source_pod: 1
+     type: contains
+     with: secret_finding
+     with_pod: 1
+     reverse: false
+   - source: secret_finding
+     source_pod: 1
+     type: instance_of
+     with: secret_data
+     with_pod: 1
+     reverse: false
+   - source: secret_data
+     source_pod: 1
+     type: contains
+     with: secret_data
+     with_pod: 2
+     reverse: false
+   - source: secret_data
+     source_pod: 2
+     type: contains
+     with: secret_data
+     with_pod: 3
+     reverse: true
+   - source: secret_data
+     source_pod: 3
+     type: instance_of
+     with: secret_finding
+     with_pod: 2
+     reverse: true
+   - source: secret_finding
+     source_pod: 2
+     type: contains
+     with: virtual_machine
+     with_pod: 2
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+control-120:
+ pod_map:
+   virtual_machine:
+     - external_id: "i-0de5c8ac823ded194"
+       params:
+         internet_exposure:
+           EQUALS: [true]
+     - params:
+         external_id:
+           DOES_NOT_EQUAL: "i-0de5c8ac823ded194"
+         has_high_privileges:
+           EQUALS: [true]
+         status:
+           EQUALS: ["Active"]
+       external_id: "i-0527913c46a742232"
+   application_endpoint:
+     external_id: "ec2-3-70-17-62.eu-central-1.compute.amazonaws.com:9800"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0de5c8ac823ded194##CVE-2021-31805##/root/struts2/apps/showcase/pom.xml##org.apache.struts:struts2-core##2.3.1-SNAPSHOT"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2021-31805"
+     params: {}
+   secret_finding:
+     - external_id: "i-0de5c8ac823ded194##/root/.ssh/id_ed25519##35"
+       params: {}
+     - params: {}
+       external_id: "i-0527913c46a742232##/root/.ssh/authorized_keys##567"
+   secret_data:
+     - name: "OpenSSH Private Key"
+       params:
+         secret_type:
+           EQUALS: ["private_key"]
+     - name: "Public Key"
+       params:
+         secret_type:
+           EQUALS: ["public_key"]
+     - params:
+         secret_type:
+           EQUALS: ["ssh_authorized_key"]
+       name: "SSH Authorized Key"
+   service_account:
+     external_id: "AROAQFLZDOTPPL5RPROJS"
+     params: {}
+ relationships:
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: contains
+     with: secret_finding
+     with_pod: 1
+     reverse: false
+   - source: secret_finding
+     source_pod: 1
+     type: instance_of
+     with: secret_data
+     with_pod: 1
+     reverse: false
+   - source: secret_data
+     source_pod: 1
+     type: contains
+     with: secret_data
+     with_pod: 2
+     reverse: false
+   - source: secret_data
+     source_pod: 2
+     type: contains
+     with: secret_data
+     with_pod: 3
+     reverse: true
+   - source: secret_data
+     source_pod: 3
+     type: instance_of
+     with: secret_finding
+     with_pod: 2
+     reverse: true
+   - source: secret_finding
+     source_pod: 2
+     type: contains
+     with: virtual_machine
+     with_pod: 2
+     reverse: true
+   - source: virtual_machine
+     source_pod: 2
+     type: acting_as
+     with: service_account
+     with_pod: 1
+     reverse: false
+control-129:
+ pod_map:
+   subscription:
+     - external_id: "011528271070"
+       params: {}
+     - external_id: "011528271070"
+       params:
+         external_id:
+           EQUALS: "011528271070"
+   iam_binding:
+     params:
+       access_types:
+         EQUALS: ["impersonate"]
+     external_id: "aws#05fa0f4358387a46dde42e8d267b4cef3a7bb78b30a2d6265c505a6b7f7dfae0#8b3ed0bd44495994bfddc1aac144e91a40276406ea6b34679a165001d2483325#a4b8c72538349b8ec3793e74d93cc2c4bafdc64e4c68d5308d258ec6395ede09"
+   user_account:
+     provider_id: "arn:aws:iam::011528271070:user/Demo-AWS-Account"
+     params: {}
+   secret_data:
+     name: "AWS Key(AccessKeyId=AKIAQFLZDOTPIZCC6HON)"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   secret_finding:
+     external_id: "i-0de5c8ac823ded194##/root/1##332"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params: {}
+   application_endpoint:
+     external_id: "ec2-3-70-17-62.eu-central-1.compute.amazonaws.com:9800"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0de5c8ac823ded194##CVE-2021-31805##/root/struts2/apps/showcase/pom.xml##org.apache.struts:struts2-core##2.3.1-SNAPSHOT"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2021-31805"
+     params: {}
+ relationships:
+   - source: subscription
+     source_pod: 1
+     type: allows_access_to
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: entitles
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: user_account
+     source_pod: 1
+     type: permits
+     with: secret_data
+     with_pod: 1
+     reverse: true
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 2
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+control-131:
+ pod_map:
+   vulnerability:
+     name: "CVE-2023-33733"
+     params:
+       name:
+         EQUALS: ["CVE-2023-33733"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0de5c8ac823ded194##CVE-2023-33733##/root/python/requirements.txt##reportlab##3.6.11"
+     params: {}
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "3.70.17.62:80"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-142:
+ pod_map:
+   lateral_movement_finding:
+     name: "lane-cwpp-test-demo 的横向移动风险"
+     params:
+       type:
+         EQUALS: ["escalation_to_admin"]
+   virtual_machine:
+     external_id: "i-0527913c46a742232"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "d1l78l21ynu6gg.cloudfront.net:443"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["medium"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0527913c46a742232##CVE-2017-12611##/root/CVE-2023-50164/struts-2.3.8/lib/struts2-oval-plugin-2.3.8.jar##org.apache.struts:struts2-oval-plugin##2.3.8"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2017-12611"
+     params: {}
+ relationships:
+   - source: lateral_movement_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+control-166:
+ pod_map:
+   predefined_group:
+     external_id: "allUsers"
+     params:
+       predefined_group_type:
+         EQUALS: ["all_user", "authenticated_user"]
+   iam_binding:
+     params:
+       access_types:
+         EQUALS: ["write"]
+     external_id: "aws#a28634bdacd1989585311aa4e1b720fb2ed9257442b9f14cba999d477d77136f#6516672979be547662eaef545d41d96bce8a15d71698a6fd422ed85b99ffe9f8#a5549e2ba8b0ffe89110f4e6631f2b0ec143fe43d5c254d68b1f8b6e418b2a45"
+   serverless:
+     external_id: "arn:aws:lambda:eu-central-1:011528271070:function:stratus-red-team-backdoor-f-func"
+     params: {}
+   access_role_permission:
+     external_id: "aws##InvokeFunction"
+     params:
+       name:
+         EQUALS: ["lambda:*", "lambda:InvokeFunction", "fc:*", "fc:InvokeFunction"]
+ relationships:
+   - source: predefined_group
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: serverless
+     with_pod: 1
+     reverse: false
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-175:
+ pod_map:
+   lateral_movement_finding:
+     name: "xiaoyue-assume-test 的横向移动风险"
+     params: {}
+   user_account:
+     external_id: "AIDAQFLZDOTPGLL4LSDNK"
+     params:
+       native_type:
+         DOES_NOT_EQUAL: ["aliyun_root_user", "aws_iam_root_user"]
+ relationships:
+   - source: lateral_movement_finding
+     source_pod: 1
+     type: alerted_on
+     with: user_account
+     with_pod: 1
+     reverse: false
+# control-176:
+#  pod_map:
+#    container:
+#      external_id: "642b887fad8ff3e3705af637a0d5c3a468db7700bc619f7fde237c2798ac4088"
+#      params:
+#        internet_exposure:
+#          EQUALS: [true]
+#    application_endpoint:
+#      external_id: "k8s-testlb-demowebs-e95441ec00-d5071aca37b829af.elb.eu-central-1.amazonaws.com:80"
+#      params:
+#        exposure_level_name:
+#          EQUALS: ["high", "medium"]
+#    virtual_machine:
+#      external_id: "i-01e29a88c5efffab8"
+#      params:
+#        has_high_privileges:
+#          EQUALS: [true]
+#    service_account:
+#      external_id: "AROAQFLZDOTPPX54I7NTM"
+#      params:
+#        has_high_privileges:
+#          EQUALS: [true]
+#    iam_binding:
+#      external_id: "aws#bba574959d83cebd3426160630ed00173f46eb8410b82c58322fca7beeaac83c#cae228b6e946d4362bc1fb30b90a71fd6df13be82427f6cfc2b1801010381fda#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+#      params:
+#        access_types:
+#          EQUALS: ["high_privilege"]
+#    access_role_permission:
+#      external_id: "aws##*"
+#      params:
+#        access_types:
+#          EQUALS: ["high_privilege"]
+#  relationships:
+#    - source: container
+#      source_pod: 1
+#      type: serves
+#      with: application_endpoint
+#      with_pod: 1
+#      reverse: false
+#    - source: container
+#      source_pod: 1
+#      type: runs
+#      with: virtual_machine
+#      with_pod: 1
+#      reverse: true
+#    - source: virtual_machine
+#      source_pod: 1
+#      type: acting_as
+#      with: service_account
+#      with_pod: 1
+#      reverse: false
+#    - source: service_account
+#      source_pod: 1
+#      type: entitles
+#      with: iam_binding
+#      with_pod: 1
+#      reverse: true
+#    - source: iam_binding
+#      source_pod: 1
+#      type: allows
+#      with: access_role_permission
+#      with_pod: 1
+#      reverse: false
+control-190:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-north-1:555705842543:db:dspm-test-demo-pg-cn##Financial-016"
+     params:
+       data_type:
+         EQUALS: ["Financial"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "dspm-test-demo-pg-cn"
+     params: {}
+   subscription:
+     external_id: "555705842543"
+     params: {}
+   cloud_configuration_finding:
+     name: "IAM 密码策略不应允许密码重复使用"
+     params:
+       rule_short_id:
+         EQUALS: ["IAM-12", "IAM-27"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 1
+     reverse: true
+   - source: subscription
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+control-192:
+ pod_map:
+   secret_data:
+     - name: "SSH Authorized Key"
+       params:
+         secret_type:
+           EQUALS: ["ssh_authorized_key"]
+     - name: "Public Key"
+       params:
+         secret_type:
+           EQUALS: ["public_key"]
+     - name: "OpenSSH Private Key"
+       params:
+         secret_type:
+           EQUALS: ["private_key"]
+   secret_finding:
+     - external_id: "i-0de5c8ac823ded194##/root/.ssh/id_ed25519##35"
+       params:
+         secret_type:
+           EQUALS: ["private_key"]
+     - external_id: "i-0527913c46a742232##/root/.ssh/authorized_keys##567"
+       params:
+         secret_type:
+           EQUALS: ["ssh_authorized_key"]
+   virtual_machine:
+     - external_id: "i-0de5c8ac823ded194"
+       params:
+         internet_exposure:
+           EQUALS: [true]
+     - external_id: "i-0527913c46a742232"
+       params:
+         external_id:
+           DOES_NOT_EQUAL: "i-0de5c8ac823ded194"
+   application_endpoint:
+     external_id: "3.70.17.62:80"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: secret_data
+     source_pod: 1
+     type: contains
+     with: secret_data
+     with_pod: 2
+     reverse: false
+   - source: secret_data
+     source_pod: 2
+     type: contains
+     with: secret_data
+     with_pod: 3
+     reverse: true
+   - source: secret_data
+     source_pod: 3
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 2
+     reverse: true
+   - source: secret_finding
+     source_pod: 2
+     type: contains
+     with: virtual_machine
+     with_pod: 2
+     reverse: true
+control-207:
+ pod_map:
+   predefined_group:
+     external_id: "allUsers"
+     params:
+       predefined_group_type:
+         EQUALS: ["authenticated_user", "all_user"]
+   iam_binding:
+     external_id: "aws#a28634bdacd1989585311aa4e1b720fb2ed9257442b9f14cba999d477d77136f#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["data", "read", "list"]
+   bucket:
+     external_id: "lane-cn-test-demo"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "lane-cn-test-demo.s3.cn-north-1.amazonaws.com.cn:80"
+     params:
+       exposure_level_name:
+         DOES_NOT_EQUAL: ["high", "medium"]
+   data_finding:
+     finding_id: "arn:aws-cn:s3:::lane-cn-test-demo##DigitalIdentity-016"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: predefined_group
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+control-208:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-north-1:555705842543:db:dspm-test-demo-pg-cn##Financial-016"
+     params:
+       data_type:
+         EQUALS: ["Financial"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "dspm-test-demo-pg-cn"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   subscription:
+     external_id: "555705842543"
+     params: {}
+   cloud_configuration_finding:
+     name: "IAM 密码策略应要求包含至少一个特殊符号"
+     params:
+       rule_short_id:
+         EQUALS: ["IAM-25", "IAM-28", "IAM-29", "IAM-30", "IAM-31", "IAM-32", "IAM-57", "IAM-7", "IAM-8", "IAM-9", "IAM-10", "IAM-11"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 1
+     reverse: true
+   - source: subscription
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+control-240:
+ pod_map:
+   secret_data:
+     name: "Tencent Cloud Key(AccessKeyId=AKIDhLwWt1ua2FDwcQDpDTpDc0QuOuSxX8mI)"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   user_account:
+     name: "Discovered:100052789823"
+     params:
+       is_discovered:
+         EQUALS: [true]
+   secret_finding:
+     external_id: "i-048840eed81518323##/home/ubuntu/tc-real.key##129"
+     params:
+       secret_type:
+         EQUALS: ["cloud_key"]
+   virtual_machine:
+     external_id: "i-048840eed81518323"
+     params: {}
+ relationships:
+   - source: secret_data
+     source_pod: 1
+     type: permits
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+control-253:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-northwest-1:555705842543:db:awscn-postgresql-basic-edition##PII-032"
+     params:
+       data_type:
+         EQUALS: ["PII", "Digital Identity"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "awscn-postgresql-basic-edition"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   subscription:
+     external_id: "555705842543"
+     params: {}
+   cloud_configuration_finding:
+     name: "IAM 密码策略应要求包含至少一个特殊符号"
+     params:
+       rule_short_id:
+         EQUALS: ["IAM-25", "IAM-28", "IAM-29", "IAM-30", "IAM-31", "IAM-32", "IAM-57", "IAM-7", "IAM-8", "IAM-9", "IAM-10", "IAM-11"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 1
+     reverse: true
+   - source: subscription
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+control-294:
+ pod_map:
+   vulnerability:
+     name: "CVE-2023-50164"
+     params:
+       name:
+         EQUALS: ["CVE-2023-50164"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0527913c46a742232##CVE-2023-50164##/root/CVE-2023-50164/struts-2.3.8/lib/struts2-osgi-plugin-2.3.8.jar##org.apache.struts:struts2-osgi-plugin##2.3.8"
+     params: {}
+   virtual_machine:
+     external_id: "i-0527913c46a742232"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "d1l78l21ynu6gg.cloudfront.net:443"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-301:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-north-1:555705842543:db:dspm-test-demo-pg-cn##Financial-016"
+     params:
+       data_type:
+         EQUALS: ["Financial"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "dspm-test-demo-pg-cn"
+     params: {}
+   subscription:
+     external_id: "555705842543"
+     params: {}
+   cloud_configuration_finding:
+     name: "IAM 密码策略应设置 90 天后密码过期"
+     params:
+       rule_short_id:
+         EQUALS: ["IAM-26", "IAM-15", "IAM-13"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 1
+     reverse: true
+   - source: subscription
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+control-374:
+ pod_map:
+   predefined_group:
+     external_id: "allUsers"
+     params:
+       predefined_group_type:
+         EQUALS: ["all_user", "authenticated_user"]
+   iam_binding:
+     external_id: "aws#a28634bdacd1989585311aa4e1b720fb2ed9257442b9f14cba999d477d77136f#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["admin", "high_privilege", "write"]
+   bucket:
+     external_id: "xut-test"
+     params: {}
+   application_endpoint:
+     external_id: "xut-test.s3.eu-central-1.amazonaws.com:443"
+     params:
+       exposure_level_name:
+         DOES_NOT_EQUAL: ["high", "medium"]
+   data_inventory:
+     external_id: "arn:aws:s3:::xut-test##xut-test"
+     params:
+       total_size:
+         GREATER_THAN: [1048576]
+ relationships:
+   - source: predefined_group
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_inventory
+     with: data_inventory
+     with_pod: 1
+     reverse: false
+control-391:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-northwest-1:555705842543:db:awscn-sqlserver-express-edition##PHI-009"
+     params:
+       data_type:
+         EQUALS: ["PHI"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "awscn-sqlserver-express-edition"
+     params: {}
+   subscription:
+     external_id: "555705842543"
+     params: {}
+   cloud_configuration_finding:
+     name: "IAM 密码策略不应允许密码重复使用"
+     params:
+       rule_short_id:
+         EQUALS: ["IAM-27", "IAM-12"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 1
+     reverse: true
+   - source: subscription
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+control-403:
+ pod_map:
+   excessive_access_finding:
+     name: "AWS excessive access for account test-lowPrivilege-user"
+     params:
+       unused_admin_permissions:
+         EQUALS: [false]
+       unused_data_permissions:
+         EQUALS: [false]
+       unused_high_permissions:
+         EQUALS: [false]
+   user_account:
+     provider_id: "arn:aws:iam::011528271070:user/test-lowPrivilege-user"
+     params:
+       native_type:
+         DOES_NOT_EQUAL: ["aliyun_root_user", "aws_iam_root_user"]
+   raw_access_policy:
+     external_id: "ANPAQFLZDOTPF4VD44TJ6"
+     params: {}
+ relationships:
+   - source: excessive_access_finding
+     source_pod: 1
+     type: alerted_on
+     with: user_account
+     with_pod: 1
+     reverse: false
+   - source: excessive_access_finding
+     source_pod: 1
+     type: applies_to
+     with: raw_access_policy
+     with_pod: 1
+     reverse: false
+control-410:
+ pod_map:
+   secret_data:
+     - name: "SSH Authorized Key"
+       params:
+         secret_type:
+           EQUALS: ["ssh_authorized_key"]
+     - name: "Public Key"
+       params:
+         secret_type:
+           EQUALS: ["public_key"]
+     - name: "OpenSSH Private Key"
+       params:
+         secret_type:
+           EQUALS: ["private_key"]
+   secret_finding:
+     - external_id: "i-8vb2ic9tapm1u2179x7w##/root/.ssh/id_rsa##35"
+       params: {}
+     - external_id: "i-j6cdkb3ijcxvzdj83jj1##/root/.ssh/authorized_keys##8"
+       params: {}
+   virtual_machine:
+     - external_id: "i-8vb2ic9tapm1u2179x7w"
+       params: {}
+     - external_id: "i-j6cdkb3ijcxvzdj83jj1"
+       params:
+         external_id:
+           DOES_NOT_EQUAL: "i-8vb2ic9tapm1u2179x7w"
+ relationships:
+   - source: secret_data
+     source_pod: 1
+     type: contains
+     with: secret_data
+     with_pod: 2
+     reverse: false
+   - source: secret_data
+     source_pod: 2
+     type: contains
+     with: secret_data
+     with_pod: 3
+     reverse: true
+   - source: secret_data
+     source_pod: 3
+     type: instance_of
+     with: secret_finding
+     with_pod: 1
+     reverse: true
+   - source: secret_finding
+     source_pod: 1
+     type: contains
+     with: virtual_machine
+     with_pod: 1
+     reverse: true
+   - source: secret_data
+     source_pod: 1
+     type: instance_of
+     with: secret_finding
+     with_pod: 2
+     reverse: true
+   - source: secret_finding
+     source_pod: 2
+     type: contains
+     with: virtual_machine
+     with_pod: 2
+     reverse: true
+control-423:
+ pod_map:
+   predefined_group:
+     external_id: "allUsers"
+     params:
+       predefined_group_type:
+         EQUALS: ["all_user", "authenticated_user"]
+   iam_binding:
+     external_id: "aws#a28634bdacd1989585311aa4e1b720fb2ed9257442b9f14cba999d477d77136f#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+     params:
+       access_types:
+         EQUALS: ["data", "read", "list"]
+   bucket:
+     external_id: "lane-test-demo-cn"
+     params: {}
+   application_endpoint:
+     external_id: "lane-test-demo-cn.s3.cn-north-1.amazonaws.com.cn:443"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+   data_inventory:
+     external_id: "arn:aws:s3:::lane-test-demo-cn##lane-test-demo-cn"
+     params:
+       total_size:
+         GREATER_THAN: [1048576]
+ relationships:
+   - source: predefined_group
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_inventory
+     with: data_inventory
+     with_pod: 1
+     reverse: false
+control-436:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-northwest-1:555705842543:db:awscn-postgresql-basic-edition##PII-032"
+     params:
+       data_type:
+         EQUALS: ["PII", "Digital Identity"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "awscn-postgresql-basic-edition"
+     params: {}
+   subscription:
+     external_id: "555705842543"
+     params: {}
+   cloud_configuration_finding:
+     name: "IAM 密码策略应设置 90 天后密码过期"
+     params:
+       rule_short_id:
+         EQUALS: ["IAM-26", "IAM-15", "IAM-13"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 1
+     reverse: true
+   - source: subscription
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+control-469:
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNXRXNMVPOOV"
+     params:
+       has_admin_privileges:
+         EQUALS: [false]
+       has_high_privileges:
+         EQUALS: [true]
+       has_mfa:
+         EQUALS: [false]
+       inactive_90days:
+         EQUALS: [false]
+       status:
+         EQUALS: ["Active"]
+   iam_binding:
+     external_id: "aws#cd4d84a92ea0338f78c1834851c2f4e539073aaa2acaa42155bc368f7c9fab50#5a716e67b7a7a62fd27d5e0d49e0c7ee05087c226742a3b9f309d9ceb6b98e6b#98eee0ea132c865b10c37689cb796b5b03c4d64b83ff31b8e017f1e71dd24787"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+   access_role_permission:
+     external_id: "aws##CreateNetworkAclEntry"
+     params:
+       access_types:
+         EQUALS: ["high_privilege"]
+ relationships:
+   - source: user_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+control-486:
+ pod_map:
+   lateral_movement_finding:
+     name: "Demo-test-user 的横向移动风险"
+     params:
+       type:
+         EQUALS: ["escalation_to_admin"]
+   user_account:
+     external_id: "203362647907469005"
+     params:
+       has_high_privileges:
+         EQUALS: [false]
+       inactive_90days:
+         EQUALS: [true]
+ relationships:
+   - source: lateral_movement_finding
+     source_pod: 1
+     type: alerted_on
+     with: user_account
+     with_pod: 1
+     reverse: false
+control-533:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-northwest-1:555705842543:db:awscn-sqlserver-express-edition##PHI-009"
+     params:
+       data_type:
+         EQUALS: ["PHI"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "awscn-sqlserver-express-edition"
+     params: {}
+   subscription:
+     external_id: "555705842543"
+     params: {}
+   cloud_configuration_finding:
+     name: "IAM 密码策略应设置 90 天后密码过期"
+     params:
+       rule_short_id:
+         EQUALS: ["IAM-26", "IAM-15", "IAM-13"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 1
+     reverse: true
+   - source: subscription
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+control-672:
+ pod_map:
+   malware:
+     name: "Win32.Ransomware.StopCrypt"
+     params:
+       confidence:
+         EQUALS: ["high", "medium"]
+       malware_type:
+         EQUALS: ["Ransomware"]
+   malware_finding:
+     name: "Win32.Ransomware.StopCrypt"
+     params:
+       file_size_bytes:
+         GREATER_THAN: [200]
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params: {}
+ relationships:
+   - source: malware
+     source_pod: 1
+     type: instance_of
+     with: malware_finding
+     with_pod: 1
+     reverse: true
+   - source: malware_finding
+     source_pod: 1
+     type: infects
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+control-699:
+ pod_map:
+   vulnerability:
+     name: "CVE-2022-22965"
+     params:
+       name:
+         EQUALS: ["CVE-2022-22965"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0de5c8ac823ded194##CVE-2022-22965##/root/struts2/plugins/pom.xml##org.springframework:spring-web##3.0.5.RELEASE"
+     params: {}
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "ec2-3-70-17-62.eu-central-1.compute.amazonaws.com:80"
+     params:
+       app_protocols:
+         EQUALS: ["HTTP", "HTTPS"]
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-1032:
+ pod_map:
+   vulnerability:
+     name: "CVE-2023-46604"
+     params:
+       name:
+         EQUALS: ["CVE-2023-46604"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0de5c8ac823ded194##CVE-2023-46604##/root/ActiveMQ/boot_mq_produce/pom.xml##org.springframework.boot:spring-boot-starter-activemq##2.1.5.RELEASE"
+     params: {}
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "3.70.17.62:80"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+control-1062:
+ pod_map:
+   vulnerability:
+     name: "CVE-2021-44228"
+     params:
+       name:
+         EQUALS: ["CVE-2021-44228"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0a3c6cb600987c92f##CVE-2021-44228##/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/330/fs/opt/starrocks/fe/lib/metastore-client-hive3-0.2.14.jar##com.aliyun.datalake:metastore-client-hive3##0.2.14"
+     params: {}
+   virtual_machine:
+     external_id: "i-0a3c6cb600987c92f"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "lane-prod-gw1-alb-k8s-1815589666.cn-northwest-1.elb.amazonaws.com.cn:443"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+   service_account:
+     external_id: "AROAYCYVGHNXXP2ZWCAR5"
+     params: {}
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: acting_as
+     with: service_account
+     with_pod: 1
+     reverse: false
+control-1073:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:s3:::lane-test-demo-cn##PII-075"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     params:
+       cloud_platform:
+         EQUALS: ["aws"]
+     external_id: "lane-test-demo-cn"
+   application_endpoint:
+     external_id: "lane-test-demo-cn.s3.cn-north-1.amazonaws.com.cn:80"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+   iam_binding:
+     params: {}
+     external_id: "aws#a28634bdacd1989585311aa4e1b720fb2ed9257442b9f14cba999d477d77136f#c51b26439270817b3c905347838afbdb80c39d36e07ae38cf59e4dd46319aed2#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+   predefined_group:
+     external_id: "allUsers"
+     params:
+       predefined_group_type:
+         EQUALS: ["all_user", "authenticated_user"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+   - source: bucket
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: allows_access_to
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: entitles
+     with: predefined_group
+     with_pod: 1
+     reverse: false
+control-1077:
+ pod_map:
+   lateral_movement_finding:
+     name: "Demo-VM 的横向移动风险"
+     params:
+       type:
+         EQUALS: ["escalation_to_admin"]
+   virtual_machine:
+     external_id: "i-0de5c8ac823ded194"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "ec2-3-70-17-62.eu-central-1.compute.amazonaws.com:80"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-0de5c8ac823ded194##CVE-2021-31805##/root/struts2/apps/jboss-blank/pom.xml##org.apache.struts:struts2-core##2.3.1-SNAPSHOT"
+     params:
+       client_side:
+         EQUALS: [false]
+       common_dependency:
+         EQUALS: [false]
+       initial_access_vulnerability:
+         EQUALS: [true]
+       severity:
+         EQUALS: ["critical", "high"]
+   vulnerability:
+     name: "CVE-2021-31805"
+     params: {}
+ relationships:
+   - source: lateral_movement_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: alerted_on
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: true
+   - source: vulnerability_finding
+     source_pod: 1
+     type: causes
+     with: vulnerability
+     with_pod: 1
+     reverse: true
+
+control-1057:
+ pod_map:
+   vulnerability:
+     name: "CVE-2024-23897"
+     params:
+       name:
+         EQUALS: ["CVE-2024-23897"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-048840eed81518323##CVE-2024-23897##/home/ubuntu/vulnerability/java/pom.xml##org.jenkins-ci.main:jenkins-core##2.393"
+     params: {}
+   virtual_machine:
+     external_id: "i-048840eed81518323"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "52.81.31.248:80"
+     params:
+       app_protocols:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+
+control-1074:
+ pod_map:
+   predefined_group:
+     external_id: "allUsers"
+     params:
+       predefined_group_type:
+         EQUALS: ["all_user", "authenticated_user"]
+   iam_binding:
+     external_id: "aws#a28634bdacd1989585311aa4e1b720fb2ed9257442b9f14cba999d477d77136f#6c9dba0bb0b102b6a069db92805704f0450d7510676ff95cdd0533541f109b1c#a4b8c72538349b8ec3793e74d93cc2c4bafdc64e4c68d5308d258ec6395ede09"
+     params:
+       access_types:
+         EQUALS: ["impersonate"]
+   service_account:
+     external_id: "AROAYCYVGHNX5KQMO6G6S"
+     params:
+       has_high_privileges:
+         EQUALS: [true]
+   raw_access_policy:
+     external_id: "arn:aws-cn:iam::555705842543:role/test-control-236##AssumeRolePolicy"
+     params: {}
+   subscription:
+     external_id: "555705842543"
+     params: {}
+ relationships:
+   - source: predefined_group
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: has_resource_policy
+     with: raw_access_policy
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: contains
+     with: subscription
+     with_pod: 1
+     reverse: true
+
+control-1078:
+ pod_map:
+   user_account:
+     external_id: "AIDAYCYVGHNXWCVDI2YXT"
+     params:
+       name:
+         EQUALS: ["ses_xcatze", "Kontolz", "ses_fucked", "ses_xxx", "jSDSsajsnhjjjjjjwyyw", "snoopdog", "iDevXploit", "Xproady"]
+       native_type:
+         EQUALS: ["aliyun_ram_user", "aws_iam_user"]
+ relationships: []
+
+control-68:
+ pod_map:
+   predefined_group:
+     external_id: "allUsers"
+     params:
+       predefined_group_type:
+         EQUALS: ["all_user", "authenticated_user"]
+   iam_binding:
+     - external_id: "aws#a28634bdacd1989585311aa4e1b720fb2ed9257442b9f14cba999d477d77136f#6c9dba0bb0b102b6a069db92805704f0450d7510676ff95cdd0533541f109b1c#a4b8c72538349b8ec3793e74d93cc2c4bafdc64e4c68d5308d258ec6395ede09"
+       params:
+         access_types:
+           EQUALS: ["impersonate"]
+     - external_id: "aws#6c9dba0bb0b102b6a069db92805704f0450d7510676ff95cdd0533541f109b1c#309d1bd0c4651284ea95f4bd48c077e7570647060ed94c12f6e14080b3c8e8ed#4e9b224c4e5bca923166ac1fc3d72f0dd0264c3102fdc82e0adf7b108b91328c"
+       params:
+         access_types:
+           EQUALS: ["data"]
+   service_account:
+     external_id: "AROAYCYVGHNX5KQMO6G6S"
+     params: {}
+   bucket:
+     external_id: "lane-cn-test-demo"
+     params:
+       has_data_finding:
+         EQUALS: [true]
+   data_finding:
+     finding_id: "arn:aws-cn:s3:::lane-cn-test-demo##Financial-007"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+ relationships:
+   - source: predefined_group
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 2
+     reverse: true
+   - source: iam_binding
+     source_pod: 2
+     type: allows_access_to
+     with: bucket
+     with_pod: 1
+     reverse: false
+   - source: bucket
+     source_pod: 1
+     type: has_data_finding
+     with: data_finding
+     with_pod: 1
+     reverse: false
+
+control-604:
+ pod_map:
+   predefined_group:
+     external_id: "allUsers"
+     params:
+       predefined_group_type:
+         EQUALS: ["all_user", "authenticated_user"]
+   iam_binding:
+     external_id: "aws#a28634bdacd1989585311aa4e1b720fb2ed9257442b9f14cba999d477d77136f#8bc30be0365e81112fbf8d81bc41aba9ba4e25a867d7cab89e7f89cad31d2e40#6b4e04a8f3f706266510a2d848632a925bb281204191d1e78ce213fed5b61ec8"
+     params:
+       access_types:
+         EQUALS: ["read", "high_privilege", "write", "manage", "data", "admin"]
+   encryption_key:
+     external_id: "fb8d68f0-ff9e-4dd9-8f82-dccc10df0acd"
+     params:
+       status:
+         EQUALS: ["Active"]
+   raw_access_policy:
+     external_id: "arn:aws-cn:kms:cn-north-1:555705842543:key/fb8d68f0-ff9e-4dd9-8f82-dccc10df0acd##ResourcePolicy"
+     params: {}
+   access_role_permission:
+     external_id: "aws##Encrypt"
+     params:
+       access_types:
+         EQUALS: ["read", "high_privilege", "write", "manage", "data", "admin"]
+       name:
+         STARTS_WITH: ["kms:GenerateDataKeyPairWithoutPlaintext", "kms:Encrypt", "kms:Decrypt", "kms:Sign", "kms:ReEncryptTo", "kms:ReEncryptFrom", "kms:GenerateDataKeyPair", "kms:GenerateDataKeyWithoutPlaintext", "kms:GenerateDataKey", "kms:CreateGrant", "kms: RetireGrant", "kms:RevokeGrant", "kms:AsymmetricSign"]
+ relationships:
+   - source: predefined_group
+     source_pod: 1
+     type: entitles
+     with: iam_binding
+     with_pod: 1
+     reverse: true
+   - source: iam_binding
+     source_pod: 1
+     type: allows_access_to
+     with: encryption_key
+     with_pod: 1
+     reverse: false
+   - source: encryption_key
+     source_pod: 1
+     type: has_resource_policy
+     with: raw_access_policy
+     with_pod: 1
+     reverse: false
+   - source: iam_binding
+     source_pod: 1
+     type: allows
+     with: access_role_permission
+     with_pod: 1
+     reverse: false
+
+control-291:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws:s3:::lane-test-demo-object##PII-045"
+     params:
+       data_type:
+         EQUALS: ["PII", "Digital Identity"]
+       severity:
+         EQUALS: ["critical", "high"]
+   bucket:
+     external_id: "lane-test-demo-object"
+     params:
+       is_encrypted_in_transit:
+         EQUALS: [false]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: bucket
+     with_pod: 1
+     reverse: true
+
+control-306:
+ pod_map:
+   data_finding:
+     finding_id: "acs:rds:cn-zhangjiakou:1386826053132869:dbinstance/pgm-8vbe55k3p1epn76e##PII-001"
+     params:
+       data_type:
+         EQUALS: ["PII", "Digital Identity"]
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "pgm-8vbe55k3p1epn76e"
+     params: {}
+   network_interface:
+     external_id: "eni-8vb19yox6oprda2ig7ac"
+     params: {}
+   firewall:
+     external_id: "sg-8vbj1vws1cb0u1bcg34c"
+     params: {}
+   network_security_rule:
+     external_id: "sgr-8vbj4didi8uz8kqslqc7"
+     params:
+       allow:
+         EQUALS: [true]
+       inbound:
+         EQUALS: [false]
+   ip_range:
+     external_id: "cb8a348e70d91077"
+     params:
+       cidr:
+         CONTAINS: ["0.0.0.0/0"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: contains
+     with: network_interface
+     with_pod: 1
+     reverse: false
+   - source: network_interface
+     source_pod: 1
+     type: protects
+     with: firewall
+     with_pod: 1
+     reverse: true
+   - source: firewall
+     source_pod: 1
+     type: contains
+     with: network_security_rule
+     with_pod: 1
+     reverse: false
+   - source: network_security_rule
+     source_pod: 1
+     type: contains_dst_ip_range
+     with: ip_range
+     with_pod: 1
+     reverse: false
+
+control-438:
+ pod_map:
+   vulnerability:
+     name: "CVE-2023-27898"
+     params:
+       name:
+         EQUALS: ["CVE-2023-27905", "CVE-2023-27898"]
+   vulnerability_finding:
+     external_id: "9f1d2a6c-7562-555d-9a13-6049bbd0f9bf##aws/virtual_machine##i-048840eed81518323##CVE-2023-27898##/home/ubuntu/vulnerability/java/pom.xml##org.jenkins-ci.main:jenkins-core##2.393"
+     params: {}
+   virtual_machine:
+     external_id: "i-048840eed81518323"
+     params:
+       internet_exposure:
+         EQUALS: [true]
+   application_endpoint:
+     external_id: "52.81.31.248:80"
+     params:
+       exposure_level_name:
+         EQUALS: ["high", "medium"]
+       port:
+         DOES_NOT_EQUAL: ["SSH", "RDP", "WinRM"]
+ relationships:
+   - source: vulnerability
+     source_pod: 1
+     type: causes
+     with: vulnerability_finding
+     with_pod: 1
+     reverse: false
+   - source: vulnerability_finding
+     source_pod: 1
+     type: alerted_on
+     with: virtual_machine
+     with_pod: 1
+     reverse: false
+   - source: virtual_machine
+     source_pod: 1
+     type: serves
+     with: application_endpoint
+     with_pod: 1
+     reverse: false
+
+control-152:
+ pod_map:
+   data_finding:
+     finding_id: "arn:aws-cn:rds:cn-north-1:555705842543:db:dspm-test-demo-pg-cn##Financial-016"
+     params:
+       severity:
+         EQUALS: ["critical", "high"]
+   database_server:
+     external_id: "dspm-test-demo-pg-cn"
+     params: {}
+   cloud_configuration_finding:
+     name: "数据库实例应启用删除保护"
+     params:
+       rule_short_id:
+         EQUALS: ["Database-47", "Database-33"]
+ relationships:
+   - source: data_finding
+     source_pod: 1
+     type: has_data_finding
+     with: database_server
+     with_pod: 1
+     reverse: true
+   - source: database_server
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+
+control-409:
+ pod_map:
+   kubernetes_cluster:
+     external_id: "a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67"
+     params: {}
+   namespace:
+     external_id: "k8s/namespace/a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67/kube-public"
+     params: {}
+   cloud_configuration_finding:
+     name: "Kubernetes 命名空间应设置 Pod 安全级别策略"
+     params:
+       rule_short_id:
+         EQUALS: ["Kubernetes-17"]
+ relationships:
+   - source: kubernetes_cluster
+     source_pod: 1
+     type: contains
+     with: namespace
+     with_pod: 1
+     reverse: false
+   - source: namespace
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+
+control-475:
+ pod_map:
+   kubernetes_cluster:
+     external_id: "d06a79cdb73b8307528d574dfdf995f2e042ae73d483ddc5a8550dc80d809c3e"
+     params: {}
+   namespace:
+     external_id: "k8s/namespace/d06a79cdb73b8307528d574dfdf995f2e042ae73d483ddc5a8550dc80d809c3e/kunai"
+     params: {}
+   cloud_configuration_finding:
+     name: "Kubernetes 命名空间不应设置 Privileged 级别的的 Pod 安全标准"
+     params:
+       rule_short_id:
+         EQUALS: ["Kubernetes-18"]
+ relationships:
+   - source: kubernetes_cluster
+     source_pod: 1
+     type: contains
+     with: namespace
+     with_pod: 1
+     reverse: false
+   - source: namespace
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+
+control-479:
+ pod_map:
+   cloud_configuration_finding:
+     name: "IAM 策略不应具有完全管理员权限"
+     params:
+       rule_short_id:
+         EQUALS: ["IAM-36"]
+   raw_access_policy:
+     external_id: "ANPAYCYVGHNXTVGRTBCAF"
+     params:
+       native_type:
+         EQUALS: ["aws_iam_customer_managed_policy", "aws_iam_inline_user_policy"]
+   user_account:
+     external_id: "AIDAYCYVGHNXSXOLSXAYB"
+     params:
+       native_type:
+         EQUALS: ["aws_iam_user", "aws_iam_group", "aws_iam_role"]
+ relationships:
+   - source: cloud_configuration_finding
+     source_pod: 1
+     type: alerted_on
+     with: raw_access_policy
+     with_pod: 1
+     reverse: false
+   - source: raw_access_policy
+     source_pod: 1
+     type: has_principal_policy
+     with: user_account
+     with_pod: 1
+     reverse: true
+
+control-482:
+ pod_map:
+   kubernetes_cluster:
+     external_id: "a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67"
+     params:
+       kubernetes_flavor:
+         EQUALS: ["amazon_elastic_kubernetes_service"]
+   pod:
+     external_id: "k8s/pod/a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67/external-dns/external-dns-67c755749f-cn9sv"
+     params:
+       automount_service_account_token:
+         EQUALS: [true]
+   service_account:
+     external_id: "k8s/serviceaccount/a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67/external-dns/external-dns"
+     params: {}
+   cloud_configuration_finding:
+     name: "Kubernetes ServiceAccount 允许 Pod 自动挂载 Token"
+     params:
+       rule_short_id:
+         EQUALS: ["Kubernetes-15"]
+ relationships:
+   - source: kubernetes_cluster
+     source_pod: 1
+     type: contains
+     with: pod
+     with_pod: 1
+     reverse: false
+   - source: pod
+     source_pod: 1
+     type: acting_as
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true
+
+control-485:
+ pod_map:
+   kubernetes_cluster:
+     external_id: "a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67"
+     params: {}
+   pod:
+     external_id: "k8s/pod/a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67/external-dns/external-dns-67c755749f-cn9sv"
+     params:
+       automount_service_account_token:
+         EQUALS: [true]
+   service_account:
+     external_id: "k8s/serviceaccount/a360faa0857f03ce946c4698016d3d97323a65563bb909318c0d4edcaa444a67/external-dns/external-dns"
+     params: {}
+   cloud_configuration_finding:
+     name: "Kubernetes ServiceAccount 允许 Pod 自动挂载 Token"
+     params:
+       rule_short_id:
+         EQUALS: ["Kubernetes-15"]
+ relationships:
+   - source: kubernetes_cluster
+     source_pod: 1
+     type: contains
+     with: pod
+     with_pod: 1
+     reverse: false
+   - source: pod
+     source_pod: 1
+     type: acting_as
+     with: service_account
+     with_pod: 1
+     reverse: false
+   - source: service_account
+     source_pod: 1
+     type: alerted_on
+     with: cloud_configuration_finding
+     with_pod: 1
+     reverse: true

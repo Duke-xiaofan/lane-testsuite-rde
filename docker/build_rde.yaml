@@ -1,0 +1,69 @@
+version: 0.2
+env:
+  variables:
+    region: ap-northeast-1
+    codeart_region: eu-central-1
+    account: 011528271222
+    art_name: codeart
+    cn_account: 555705842543
+    cn_region: cn-north-1
+    # 测试服务监听端口（供后续 Pod 公网暴露）
+    service_port: 8080
+
+  secrets-manager:
+    CN_AK: lane/prod/global/pipeline:cn_ak
+    CN_SK: lane/prod/global/pipeline:cn_sk
+phases:
+  install:
+    commands:
+      # 安装 buildx 插件
+      - echo "Installing Docker buildx plugin"
+      - mkdir -p ~/.docker/cli-plugins
+      - curl -Lo ~/.docker/cli-plugins/docker-buildx https://github.com/docker/buildx/releases/download/v0.12.0/buildx-v0.12.0.linux-amd64
+      - chmod +x ~/.docker/cli-plugins/docker-buildx
+      - docker buildx version
+      # 创建 buildx builder
+      - docker buildx create --use --name multiarch-builder
+      - docker buildx inspect --bootstrap
+      - docker buildx version
+  build:
+    commands:
+      - |
+        echo ">>>>>>>>>>>>>>>>  start  >>>>>>>>>>>>>>>>>>"
+        set -eu
+        retry() {
+          _n=$1; _s=$2; shift 2
+          while [ "$_n" -gt 1 ]; do
+            if "$@"; then return 0; fi
+            _n=$((_n-1)); sleep "$_s"
+          done
+          "$@"
+        }
+
+    
+        CODE_ART_AUTH_TOKEN=`aws codeartifact get-authorization-token --domain ${art_name} --region ${codeart_region} --domain-owner ${account} --query authorizationToken --output text`
+        aws ecr get-login-password --region ${region} | docker login --username AWS --password-stdin ${account}.dkr.ecr.${region}.amazonaws.com
+        # 中国区ecr推送
+        export AWS_ACCESS_KEY_ID=${CN_AK}
+        export AWS_SECRET_ACCESS_KEY=${CN_SK}
+        export AWS_REGION=${cn_region}
+        creds=$(aws sts assume-role \
+                --role-arn "arn:aws-cn:iam::${cn_account}:role/IacTerraformAssumeRole" \
+                --role-session-name "TerraformTest" \
+                --query 'Credentials' \
+                --output json) \
+                && \
+                    export AWS_ACCESS_KEY_ID=$(echo $creds | jq -r '.AccessKeyId') \
+                && \
+                    export AWS_SECRET_ACCESS_KEY=$(echo $creds | jq -r '.SecretAccessKey') \
+                && \
+                    export AWS_SESSION_TOKEN=$(echo $creds | jq -r '.SessionToken')
+        cn_ecr_login() {
+        aws ecr get-login-password --region ${cn_region} | docker login --username AWS --password-stdin ${cn_account}.dkr.ecr.${cn_region}.amazonaws.com.cn
+        }
+    
+        retry 8 15 cn_ecr_login
+        # 只构建测试样本镜像，不构建 base / celery 镜像
+        docker buildx build --platform linux/arm64 --build-arg CODE_ART_AUTH_TOKEN=${CODE_ART_AUTH_TOKEN} --build-arg ART_NAME=${art_name} --build-arg AWS_ACCOUNT=${account} --build-arg AWS_REGION=${codeart_region} --build-arg SERVICE_PORT=${service_port} -t ${account}.dkr.ecr.${region}.amazonaws.com/lane-testsuite:rde -t ${cn_account}.dkr.ecr.${cn_region}.amazonaws.com.cn/lane-testsuite:rde ./ --push
+
+        echo ">>>>>>>>>>>>>>>>  stop  >>>>>>>>>>>>>>>>>>"
